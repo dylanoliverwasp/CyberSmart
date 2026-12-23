@@ -91,6 +91,33 @@ html.reduced-motion *::after {
   transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
+/* Dark mode */
+html.dark { color-scheme: dark; }
+html.dark body,
+html.dark .bg-adult-canvas,
+html.dark .bg-kids-canvas { background: #0f172a; color: #e2e8f0; }
+
+html.dark .bg-white { background-color: #1e293b; }
+html.dark .bg-slate-50,
+html.dark .bg-slate-100,
+html.dark .bg-sky-50,
+html.dark .bg-violet-50,
+html.dark .bg-amber-50\/70,
+html.dark .bg-emerald-50,
+html.dark .bg-rose-50 { background-color: #273449; }
+
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-emerald-900,
+html.dark .text-rose-800 { color: #f1f5f9; }
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark .text-slate-500 { color: #cbd5e1; }
+
+html.dark .border-slate-200,
+html.dark .border-slate-300 { border-color: #475569; }
+html.dark .bg-slate-900 { background-color: #0369a1; }
+
 .hotspot-btn:hover {
   transform: translateY(-1px);
 }
