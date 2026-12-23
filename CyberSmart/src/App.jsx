@@ -17,7 +17,6 @@ export default function App() {
     state,
     currentMode,
     modeProgress,
-    sync,
     completeOnboarding,
     setMode,
     updatePreferences,
@@ -47,12 +46,10 @@ export default function App() {
       <Onboarding
         initialMode={state.mode}
         initialPrefs={state.preferences}
-        sync={sync}
         onComplete={(chosenMode, prefs) => {
           completeOnboarding(chosenMode, prefs);
           setActiveView('dashboard');
         }}
-        onSynced={() => setActiveView('dashboard')}
       />
     );
   }
@@ -139,7 +136,6 @@ export default function App() {
           <SettingsView
             mode={currentMode}
             preferences={state.preferences}
-            sync={sync}
             onSetMode={setMode}
             onUpdatePreferences={updatePreferences}
             onReplayOnboarding={replayOnboarding}
