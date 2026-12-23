@@ -1,0 +1,311 @@
+{
+  "id": "when-things-go-wrong",
+  "number": "5",
+  "track": "core",
+  "estimatedMinutes": 5,
+  "availableModes": ["kids", "adults"],
+  "icon": "lifebuoy",
+  "colour": "mint",
+  "modes": {
+    "kids": {
+      "title": "Oops! What To Do When Something Goes Wrong",
+      "summary": "Stay calm and follow a simple plan if you accidentally click a trap.",
+      "outcomes": [
+        "Know that making a mistake online doesn’t make you “bad” or silly",
+        "Follow the calm 3-step plan: Stop, Tell, Fix",
+        "Know why keeping quiet makes problems harder to fix"
+      ],
+      "preview": "Uh-oh! Clicked a weird link by mistake? Don’t panic — here’s your superhero rescue plan.",
+      "visual": "shield",
+      "badge": {
+        "name": "Calm Fixer!",
+        "icon": "lifebuoy",
+        "colour": "mint"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "emoji": "🧘",
+          "heading": "Oops happens — even to grown-ups!",
+          "content": "Wait… did you just tap a weird link by accident? Take a deep breath! Everyone makes mistakes online sometimes — even cyber experts. What matters most is what you do next, not panicking."
+        },
+        {
+          "type": "learn",
+          "title": "The Calm 3-Step Rescue Plan",
+          "visual": "shield",
+          "content": "If something feels wrong, remember these three easy steps:",
+          "bullets": [
+            "1. STOP — Close the page or app. Don’t type anything else or download anything.",
+            "2. TELL — Find a parent, carer or teacher right away. You won’t be in trouble for asking for help!",
+            "3. FIX — Together, change the password on the real app, turn on 2FA and report the trickster."
+          ],
+          "keyPoint": "Fast help beats hiding. Telling an adult straight away stops tiny oopses turning into big problems."
+        },
+        {
+          "type": "tap_reveal",
+          "title": "Which oops? Tap to see the best fix!",
+          "instruction": "Tap each situation to reveal the calm next step.",
+          "items": [
+            {
+              "id": "wo1",
+              "label": "I clicked a weird link, then closed it immediately.",
+              "verdict": "safe",
+              "badgeText": "Good catch!",
+              "reveal": "Phew! Just clicking and closing is often okay if you didn’t type a password or download anything. Still mention it to an adult so they can check."
+            },
+            {
+              "id": "wo2",
+              "label": "I typed my game password into a fake page!",
+              "verdict": "weak",
+              "badgeText": "Act fast",
+              "reveal": "Tell a trusted adult now, open the REAL game app, change your password (and anywhere else you used it) and add 2FA."
+            },
+            {
+              "id": "wo3",
+              "label": "I accidentally downloaded a sketchy file.",
+              "verdict": "weak",
+              "badgeText": "Don’t open it",
+              "reveal": "Stop! Don’t open or tap the file. Ask a parent or carer to help delete it and run a device safety check."
+            }
+          ]
+        },
+        {
+          "type": "choice_scenario",
+          "title": "What would you do?",
+          "prompt": "You accidentally typed your game password into a pop-up promising free skins. Now you feel embarrassed.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Hide it and hope nothing happens",
+              "correct": false,
+              "feedbackTitle": "Hiding makes it easier for tricksters",
+              "feedback": "Tricksters act quickly when they get a password. Asking for help straight away protects your account."
+            },
+            {
+              "id": "b",
+              "label": "Close the pop-up, tell a trusted adult straight away and change your password in the real app",
+              "correct": true,
+              "feedbackTitle": "Brave and smart!",
+              "feedback": "Speaking up immediately is the exact move cyber heroes make — you beat the trickster to it!"
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Quick Quiz",
+          "questions": [
+            {
+              "id": "q1",
+              "question": "What are the 3 calm steps when something goes wrong online?",
+              "options": [
+                "Panic, cry, delete the Wi-Fi",
+                "Stop, Tell, Fix",
+                "Click more, guess, hide",
+                "Share your password with friends"
+              ],
+              "correctIndex": 1,
+              "explanation": "Stop what you’re doing, Tell a trusted adult, and Fix it together."
+            },
+            {
+              "id": "q2",
+              "question": "Why should you tell an adult right away if you typed your password on a fake site?",
+              "options": [
+                "So they can laugh at you",
+                "Because acting fast lets you change the password before tricksters use it",
+                "Because apps turn off forever after 5 minutes",
+                "So you can buy new coins"
+              ],
+              "correctIndex": 1,
+              "explanation": "Speed is on your side — changing your password fast locks tricksters right back out."
+            },
+            {
+              "id": "q3",
+              "question": "If you download a weird file by accident, what should you NOT do?",
+              "options": [
+                "Ask a parent for help",
+                "Open or run it",
+                "Delete it with an adult",
+                "Take a deep breath"
+              ],
+              "correctIndex": 1,
+              "explanation": "Never open a file you didn’t expect — leave it closed and ask an adult to safely remove it."
+            },
+            {
+              "id": "q4",
+              "question": "True or false: Only careless people get tricked online.",
+              "options": ["True", "False"],
+              "correctIndex": 1,
+              "explanation": "False! Tricksters spend lots of time making traps look real — anyone can slip up. Fixing it calmly is what makes you CyberSmart."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Calm Fixer!",
+            "icon": "lifebuoy",
+            "colour": "mint"
+          },
+          "headline": "Cool under pressure!",
+          "summary": "You know how to turn an oops into a quick, calm fix.",
+          "takeaway": "Remember Stop, Tell, Fix — asking for help quickly is always the bravest move.",
+          "nextTeaser": "Next up: taking charge of your social media privacy settings!"
+        }
+      ]
+    },
+    "adults": {
+      "title": "Oops! A Calm Incident Response Plan",
+      "summary": "Limit damage fast if you click a link, share credentials or pay a scammer.",
+      "outcomes": [
+        "Follow a calm, prioritised order of actions after a slip-up",
+        "Contain compromised accounts without panic or wasted steps",
+        "Know where to report fraud and phishing in the UK"
+      ],
+      "preview": "Embarrassment delays recovery. A clear checklist keeps a minor mistake from escalating.",
+      "visual": "shield",
+      "badge": {
+        "name": "Incident Ready",
+        "icon": "lifebuoy",
+        "colour": "mint"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "heading": "Minutes matter — panic doesn’t help",
+          "content": "Sooner or later, almost everyone mis-clicks a link or nearly falls for a convincing pretext. Scammers rely on embarrassment making people stay silent. A simple, practised response plan turns a stressful moment into controlled recovery."
+        },
+        {
+          "type": "learn",
+          "title": "Order of priority: Contain → Secure → Report",
+          "visual": "shield",
+          "content": "Work through the exact issue you faced, starting with financial or identity exposure first:",
+          "bullets": [
+            "Entered a password? Immediately change it on the real site, revoke active sessions, update anywhere it was reused and enable 2FA",
+            "Shared bank/card details? Contact your bank using the number on the back of your card (or 159 in the UK) to freeze or replace it",
+            "Downloaded & ran a suspect file? Disconnect from Wi-Fi/network, run a full reputable security scan and consider a reset if unsure",
+            "Report & warn: forward phishing emails to report@phishing.gov.uk, scam texts to 7726, and report fraud to Action Fraud (or Police Scotland 101)"
+          ],
+          "goDeeper": {
+            "title": "Go deeper: Why primary email comes first",
+            "content": "If an attacker accesses your primary email, they can request password resets across dozens of linked accounts. If multiple passwords are exposed, lock down your primary email and banking first, then work outward."
+          }
+        },
+        {
+          "type": "tap_reveal",
+          "title": "Triage these three moments",
+          "instruction": "Select each scenario to reveal the proportionate response.",
+          "items": [
+            {
+              "id": "at1",
+              "label": "Clicked a phishing link, closed the tab without typing anything",
+              "verdict": "safe",
+              "badgeText": "Low risk",
+              "reveal": "On an up-to-date device/browser, merely opening a page without entering data or downloading rarely compromises you. Keep software updated and move on."
+            },
+            {
+              "id": "at2",
+              "label": "Approved an unexpected 2FA prompt by habit",
+              "verdict": "weak",
+              "badgeText": "Immediate action",
+              "reveal": "That means an attacker likely already has your password. Change the password immediately, sign out all devices and alert your IT team if it’s a work account."
+            },
+            {
+              "id": "at3",
+              "label": "Paid a fake seller via bank transfer",
+              "verdict": "weak",
+              "badgeText": "Act within minutes",
+              "reveal": "Call your bank immediately on the official number to flag the payment and keep all screenshots, messages and transaction references for reporting."
+            }
+          ]
+        },
+        {
+          "type": "choice_scenario",
+          "title": "Scenario: Work account slip-up",
+          "prompt": "You accidentally entered your work login into a convincing fake shared-document page. You realise two minutes later.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Quietly change your password tomorrow morning so nobody notices",
+              "correct": false,
+              "feedbackTitle": "Too late — act now",
+              "feedback": "Automated attackers often sign in within seconds of capturing credentials. Waiting overnight gives them unnecessary access."
+            },
+            {
+              "id": "b",
+              "label": "Change your password immediately, alert your IT/security team honestly and check for unfamiliar logins or forwarding rules",
+              "correct": true,
+              "feedbackTitle": "Textbook incident response",
+              "feedback": "Prompt, blame-free reporting lets IT revoke sessions and protect colleagues too. Good security teams appreciate fast escalation."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Knowledge check",
+          "questions": [
+            {
+              "id": "aq1",
+              "question": "If you reused a password that just got phished, what should you secure first?",
+              "options": [
+                "Your least-used shopping account",
+                "Your primary email and banking accounts",
+                "A news-reading app",
+                "Nothing until you see money missing"
+              ],
+              "correctIndex": 1,
+              "explanation": "Primary email controls password resets everywhere else, and banking protects your finances directly."
+            },
+            {
+              "id": "aq2",
+              "question": "If you opened a bank-scam email and called back, which phone number should you trust?",
+              "options": [
+                "The number printed inside the email",
+                "The official number on the back of your card (or 159 in the UK)",
+                "A number sent in a follow-up text",
+                "A number from a search-engine ad"
+              ],
+              "correctIndex": 1,
+              "explanation": "Always initiate contact using an independent trusted source, never a number provided inside the suspicious message."
+            },
+            {
+              "id": "aq3",
+              "question": "Why does honesty right after a work phishing slip-up help everyone?",
+              "options": [
+                "IT can immediately revoke sessions, monitor logs and warn colleagues before damage spreads",
+                "It guarantees the email disappears from the internet",
+                "It automatically refunds bank transfers",
+                "It turns off all emails for a month"
+              ],
+              "correctIndex": 0,
+              "explanation": "Fast reporting shrinks recovery time dramatically and protects the wider team."
+            },
+            {
+              "id": "aq4",
+              "question": "What should you do with screenshots and message details after a scam?",
+              "options": [
+                "Delete everything immediately so there’s no record",
+                "Keep evidence safely for your bank and fraud reports",
+                "Post your full bank statement publicly",
+                "Click the link again to gather more screenshots"
+              ],
+              "correctIndex": 1,
+              "explanation": "Keeping existing evidence supports bank disputes and official reports — just don’t revisit dangerous links."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Incident Ready",
+            "icon": "lifebuoy",
+            "colour": "mint"
+          },
+          "headline": "Calm, prepared, resilient",
+          "summary": "You know how to contain a mistake cleanly and protect what matters first.",
+          "takeaway": "Fast, blame-free action beats secrecy every time: contain, secure primary accounts, then report.",
+          "nextTeaser": "Next: taking control of your social media privacy settings."
+        }
+      ]
+    }
+  }
+}

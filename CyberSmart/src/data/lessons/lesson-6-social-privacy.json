@@ -1,0 +1,316 @@
+{
+  "id": "social-privacy",
+  "number": "6",
+  "track": "core",
+  "estimatedMinutes": 5,
+  "availableModes": ["kids", "adults"],
+  "icon": "lock",
+  "colour": "violet",
+  "modes": {
+    "kids": {
+      "title": "Social Media Privacy Settings",
+      "summary": "Put the right curtains on your profile so only real friends peek in.",
+      "outcomes": [
+        "Understand the difference between Public and Private accounts",
+        "Check three simple privacy settings (who sees, who messages, location)",
+        "Remember to check photo backgrounds before posting"
+      ],
+      "preview": "Think of privacy settings like curtains on your bedroom window — you pick who looks inside!",
+      "visual": "privacy",
+      "badge": {
+        "name": "Privacy Pro!",
+        "icon": "lock",
+        "colour": "violet"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "emoji": "🪟",
+          "heading": "You control the curtains",
+          "content": "You wouldn’t leave your curtains wide open for total strangers on the street to read your diary! Social apps and games have curtains too — they’re called privacy settings. Let’s set yours just right."
+        },
+        {
+          "type": "learn",
+          "title": "Your 3-switch privacy check",
+          "visual": "privacy",
+          "content": "Ask a trusted adult to check these three switches on any app or game you use:",
+          "bullets": [
+            "Account visibility → Set to PRIVATE (or Friends Only) so strangers can’t browse your posts",
+            "Messages & friend requests → Turn OFF DMs from people you don’t know in real life",
+            "Location sharing → Turn OFF exact location so nobody can track where you are"
+          ],
+          "keyPoint": "Public means the whole internet can see it. Private means YOU choose who gets in."
+        },
+        {
+          "type": "tap_reveal",
+          "title": "Interactive Privacy Checkup",
+          "instruction": "Tap each pretend app setting to see the safest choice for kids.",
+          "items": [
+            {
+              "id": "sp1",
+              "label": "Profile set to: Everyone on the internet",
+              "verdict": "weak",
+              "badgeText": "Too open",
+              "reveal": "Switch to Private / Friends Only so only people you actually know and approve can see your profile."
+            },
+            {
+              "id": "sp2",
+              "label": "Location tag on photos: OFF",
+              "verdict": "safe",
+              "badgeText": "Nice choice!",
+              "reveal": "Keeping location tags OFF protects where you live, play and go to school."
+            },
+            {
+              "id": "sp3",
+              "label": "Direct messages from: Strangers allowed",
+              "verdict": "weak",
+              "badgeText": "Close this door",
+              "reveal": "Switch to Friends Only so unknown accounts can’t send sneaky links or weird messages."
+            }
+          ]
+        },
+        {
+          "type": "choice_scenario",
+          "title": "What would you do?",
+          "prompt": "You’re about to post a funny picture with your friends — then you notice your school badge and street sign are right in the background!",
+          "options": [
+            {
+              "id": "a",
+              "label": "Post it anyway — nobody zooms in on backgrounds",
+              "correct": false,
+              "feedbackTitle": "Strangers do notice background clues",
+              "feedback": "Street signs, house numbers and school badges can tell strangers exactly where to find you."
+            },
+            {
+              "id": "b",
+              "label": "Crop or blur the background clues (or take a fresh photo inside) before sharing with real friends",
+              "correct": true,
+              "feedbackTitle": "Privacy Pro move!",
+              "feedback": "Checking the background takes two seconds and keeps your real-world location safe."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Quick Quiz",
+          "questions": [
+            {
+              "id": "q1",
+              "question": "What does setting an account to “Private” do?",
+              "options": [
+                "Deletes your account forever",
+                "Lets you approve who can follow you and see your posts",
+                "Turns off your screen",
+                "Makes your Wi-Fi faster"
+              ],
+              "correctIndex": 1,
+              "explanation": "Private accounts put you (and your trusted adults) in control of your audience."
+            },
+            {
+              "id": "q2",
+              "question": "Why should you keep location sharing turned OFF on public apps?",
+              "options": [
+                "It wastes your stickers",
+                "So strangers can’t track where you live, play or go to school",
+                "Because maps don’t work indoors",
+                "So games load slower"
+              ],
+              "correctIndex": 1,
+              "explanation": "Exact location clues should stay private — never shared with strangers."
+            },
+            {
+              "id": "q3",
+              "question": "What should you check in the background of a photo before posting?",
+              "options": [
+                "School badges, house numbers and street signs",
+                "Whether the sky is blue",
+                "Your friend’s shoe colour",
+                "Nothing at all"
+              ],
+              "correctIndex": 0,
+              "explanation": "Background clues can reveal personal info even when you didn’t type it!"
+            },
+            {
+              "id": "q4",
+              "question": "Who should be allowed to send you messages in games and apps?",
+              "options": [
+                "Anyone in the whole world",
+                "Only real friends you know (and trusted family)",
+                "Players offering free coins",
+                "Accounts with no name"
+              ],
+              "correctIndex": 1,
+              "explanation": "Friends-only messaging keeps sneaky tricksters out of your inbox."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Privacy Pro!",
+            "icon": "lock",
+            "colour": "violet"
+          },
+          "headline": "Curtains drawn tight!",
+          "summary": "You know how to control who sees your profile and what stays private.",
+          "takeaway": "Keep your account private, messages friends-only and location turned OFF.",
+          "nextTeaser": "Next up: spotting sketchy apps and sneaky app permissions!"
+        }
+      ]
+    },
+    "adults": {
+      "title": "Social Media Privacy & Audience Control",
+      "summary": "Tune platform settings intentionally so you share only with who you mean to.",
+      "outcomes": [
+        "Separate public discovery, followers and close-circle visibility",
+        "Check hidden defaults like tagging, location metadata and ad tracking",
+        "Run a quick 5-minute privacy audit on existing accounts"
+      ],
+      "preview": "Most social platforms default to broad sharing — taking five minutes to tune them flips control back to you.",
+      "visual": "privacy",
+      "badge": {
+        "name": "Audience Architect",
+        "icon": "lock",
+        "colour": "violet"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "heading": "Default settings favour reach, not privacy",
+          "content": "Social networks are designed to maximise discovery, which means default settings often share more than you intend — from who can search your phone number to whether strangers can view your friend list or tag you automatically."
+        },
+        {
+          "type": "learn",
+          "title": "The 5-minute privacy audit",
+          "visual": "privacy",
+          "content": "Review these four areas twice a year (and after any major app update):",
+          "bullets": [
+            "Audience & discovery — restrict posts to approved contacts and hide your email/phone from public search",
+            "Tagging & mentions — enable “review tags before they appear on my profile”",
+            "Location & metadata — disable precise location unless actively needed, and strip photo EXIF where relevant",
+            "Connected apps — remove old third-party apps and games you no longer use"
+          ],
+          "goDeeper": {
+            "title": "Go deeper: Remember the “screenshot rule”",
+            "content": "Even on a locked, private account, anything you share can still be saved or forwarded by someone in your audience. Privacy settings reduce casual scraping and stranger exposure, while judgement handles the rest."
+          }
+        },
+        {
+          "type": "tap_reveal",
+          "title": "Audit these default switches",
+          "instruction": "Tap each common platform setting to see why reviewing it pays off.",
+          "items": [
+            {
+              "id": "asp1",
+              "label": "Allow anyone to look me up by phone number",
+              "verdict": "weak",
+              "badgeText": "Review & tighten",
+              "reveal": "Restricting phone/email lookup makes it harder for data brokers and scammers to tie leaked numbers to your social profile."
+            },
+            {
+              "id": "asp2",
+              "label": "Approve tags before they show on profile",
+              "verdict": "safe",
+              "badgeText": "Recommended",
+              "reveal": "Prevents embarrassing, misleading or spammy posts from appearing automatically on your timeline."
+            },
+            {
+              "id": "asp3",
+              "label": "Friend / contact list set to Public",
+              "verdict": "weak",
+              "badgeText": "Hide list",
+              "reveal": "Public friend lists help scammers impersonate you and message your real relatives or colleagues."
+            }
+          ]
+        },
+        {
+          "type": "choice_scenario",
+          "title": "Scenario: New friend request from a “duplicate”",
+          "prompt": "You receive a follow request from someone who looks like your aunt — same photo, slightly different handle — saying “My old account got locked, add me here!”",
+          "options": [
+            {
+              "id": "a",
+              "label": "Accept right away so she doesn’t think you’re rude",
+              "correct": false,
+              "feedbackTitle": "Classic cloning scam",
+              "feedback": "Scammers copy public profile photos and friend lists to trick relatives into trusting fake DMs and urgent money requests."
+            },
+            {
+              "id": "b",
+              "label": "Pause and verify with your aunt by phone or her existing contact before accepting",
+              "correct": true,
+              "feedbackTitle": "Spot on",
+              "feedback": "A 20-second check catches cloned accounts immediately and lets you warn your aunt if someone copied her profile."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Knowledge check",
+          "questions": [
+            {
+              "id": "aq1",
+              "question": "Why is hiding your friend/connections list from public view a useful privacy step?",
+              "options": [
+                "It speeds up video playback",
+                "It stops scammers targeting your real contacts with cloned-account scams",
+                "It disables two-factor authentication",
+                "It automatically deletes old messages"
+              ],
+              "correctIndex": 1,
+              "explanation": "Cloned-account scammers scrape public friend lists to know who to message next."
+            },
+            {
+              "id": "aq2",
+              "question": "What does removing unused third-party apps connected to your social login reduce?",
+              "options": [
+                "Your phone’s screen brightness",
+                "Unnecessary data access and supply-chain risk from forgotten apps",
+                "The quality of your photos",
+                "Your mobile signal strength"
+              ],
+              "correctIndex": 1,
+              "explanation": "Forgotten quiz or game logins often retain permission to read profile data long after you stop using them."
+            },
+            {
+              "id": "aq3",
+              "question": "Even when your account is set to Private, what should you still assume?",
+              "options": [
+                "Nobody can take a screenshot",
+                "Any follower could still screenshot or forward what you post",
+                "Posts disappear automatically after 24 hours",
+                "Your password no longer matters"
+              ],
+              "correctIndex": 1,
+              "explanation": "Privacy settings control audience access — not what viewers can capture on their own screen."
+            },
+            {
+              "id": "aq4",
+              "question": "When is the best time to re-check your privacy settings?",
+              "options": [
+                "Only once, the day you buy a phone",
+                "Periodically — such as twice a year and after major app updates",
+                "Never, defaults never change",
+                "Only after your account is locked"
+              ],
+              "correctIndex": 1,
+              "explanation": "Platforms regularly add new features and tweak defaults; quick semi-annual checkups keep settings aligned with your comfort level."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Audience Architect",
+            "icon": "lock",
+            "colour": "violet"
+          },
+          "headline": "Audience under control",
+          "summary": "Your social profiles now share on your terms, not platform defaults.",
+          "takeaway": "Take five minutes to hide your friend list, review tags and prune forgotten connected apps.",
+          "nextTeaser": "Next: safe downloads and spotting suspicious app permissions."
+        }
+      ]
+    }
+  }
+}

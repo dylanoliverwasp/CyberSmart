@@ -1,0 +1,402 @@
+{
+  "id": "phishing-part-1",
+  "number": "2A",
+  "track": "core",
+  "estimatedMinutes": 5,
+  "availableModes": ["kids", "adults"],
+  "icon": "mail",
+  "colour": "violet",
+  "modes": {
+    "kids": {
+      "title": "Spot the Fake Message!",
+      "summary": "Learn the 5 red flags tricksters leave in fake emails and game chats.",
+      "outcomes": [
+        "Recognise the 5 big red flags in a suspicious message",
+        "Practise tapping warning signs in a fake prize email",
+        "Know how to check if a message from a “friend” is really them"
+      ],
+      "preview": "“You won 10,000 game coins! Click here to claim!” Sounds amazing — or is it a trap?",
+      "visual": "phishing",
+      "badge": {
+        "name": "Message Detective!",
+        "icon": "mail",
+        "colour": "violet"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "emoji": "🎣",
+          "heading": "Wait — is that prize real?",
+          "content": "You get a message: “You won 10,000 game coins! Click here to claim!” Sounds amazing, right? It might be a trap. Let’s learn how to spot fake messages before they trick you."
+        },
+        {
+          "type": "learn",
+          "title": "What is phishing?",
+          "visual": "phishing",
+          "content": "Tricksters send fake messages pretending to be someone you trust — a game company, your friend or even your school. Their goal is to steal your passwords, personal info or money. It’s called phishing because they “fish” for your information!"
+        },
+        {
+          "type": "learn",
+          "title": "The 5 Red Flags",
+          "visual": "shield",
+          "content": "Whenever a message surprises you, scan it for these five sneaky clues:",
+          "bullets": [
+            "Flag 1 — Weird sender: Says “PlaySphere”, but the address is playsph3re.free-prizes.ru",
+            "Flag 2 — Too good to be true: Free skins or 50,000 coins from a random message",
+            "Flag 3 — Spelling mistakes: “Congratulatons!! You win!!” — real companies proofread",
+            "Flag 4 — Scary urgency: “Your account will be DELETED in 1 hour!” to make you panic",
+            "Flag 5 — Asks for secrets: No real company will ever ask for your password. Ever."
+          ]
+        },
+        {
+          "type": "spot_danger",
+          "title": "Spot the Danger",
+          "instruction": "Tap anything that seems suspicious in this fake game reward email.",
+          "safetyTakeaway": "Spot even one red flag? Stop, don’t click, and check with a trusted adult or the real app.",
+          "artifact": {
+            "kind": "email",
+            "brandNote": "Fictional practice example",
+            "senderName": "BrickWorld Rewards Team",
+            "senderAddress": "brickworld-rewards.click",
+            "subject": "Congratulatons!! Claim your 50,000 FREE Coins!",
+            "hotspots": [
+              {
+                "id": "k_sender",
+                "target": "sender",
+                "text": "brickworld-rewards.click",
+                "severity": "strong",
+                "title": "Weird sender address",
+                "explanation": "Caught it! That’s not the real BrickWorld domain — tricksters buy lookalike web addresses with strange endings like .click."
+              },
+              {
+                "id": "k_urgency",
+                "target": "body",
+                "text": "Your account will be locked in 2 hours!",
+                "severity": "strong",
+                "title": "Scary urgency",
+                "explanation": "Urgency scare — classic trap! They want you to panic and click before you have time to think."
+              },
+              {
+                "id": "k_bait",
+                "target": "body",
+                "text": "Click here for 50,000 FREE Coins!",
+                "severity": "strong",
+                "title": "Too good to be true",
+                "explanation": "Huge random prizes are classic bait designed to get you excited enough to click."
+              },
+              {
+                "id": "k_secret",
+                "target": "body",
+                "text": "Please confirm your password to unlock your prize.",
+                "severity": "strong",
+                "title": "Asks for your password",
+                "explanation": "Real game companies NEVER ask for your password by email or message."
+              },
+              {
+                "id": "k_greeting",
+                "target": "body",
+                "text": "Hi player,",
+                "severity": "check",
+                "title": "Generic greeting",
+                "explanation": "Good eye — worth checking! Big companies usually know your real username instead of saying “Hi player”."
+              }
+            ],
+            "safeDecoy": {
+              "text": "Sent: Today, 4:15 pm",
+              "explanation": "The time itself is normal — scammers can send messages at any hour. Look at the sender and what it asks you to do!"
+            }
+          }
+        },
+        {
+          "type": "choice_scenario",
+          "title": "What would you do?",
+          "prompt": "Your “friend” messages you: “Hey! Give me your game password so I can unlock a cool skin for you!”",
+          "options": [
+            {
+              "id": "a",
+              "label": "Sure, send it — it’s my friend!",
+              "correct": false,
+              "feedbackTitle": "Hold on!",
+              "feedback": "Real friends never need your password — and how do you know it’s really them? Their account might have been hacked."
+            },
+            {
+              "id": "b",
+              "label": "Say no and don’t reply any more",
+              "correct": true,
+              "feedbackTitle": "Smart move!",
+              "feedback": "Even if it IS your real friend, sharing passwords is never safe. You protected your account!"
+            },
+            {
+              "id": "c",
+              "label": "Ask them a question only the real friend would know (or check in person)",
+              "correct": true,
+              "feedbackTitle": "Excellent detective work!",
+              "feedback": "You verified first! If they can’t answer, their account is probably hacked — tell a trusted adult."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Quick Quiz",
+          "questions": [
+            {
+              "id": "q1",
+              "question": "A message offers you free coins if you click a link. What’s the safest move?",
+              "options": [
+                "Click quickly before the offer expires",
+                "Don’t click — close, delete or report it",
+                "Send it to your friends to test it",
+                "Reply asking for more coins"
+              ],
+              "correctIndex": 1,
+              "explanation": "Don’t click surprise prize links. Delete or report the message and ask an adult if you’re unsure."
+            },
+            {
+              "id": "q2",
+              "question": "True or false: A real company might email you asking to “confirm your password”.",
+              "options": ["True", "False"],
+              "correctIndex": 1,
+              "explanation": "False — never! Real companies already protect your account and won’t ask for your password in a message."
+            },
+            {
+              "id": "q3",
+              "question": "Which two red flags appear in: “Congratulatons! Your acount won a prize. Click fast before deleted!!”",
+              "options": [
+                "A polite tone and a clear sender name",
+                "Spelling mistakes and scary urgency",
+                "A short message and nice colours",
+                "A help link and a phone number"
+              ],
+              "correctIndex": 1,
+              "explanation": "Spelling mistakes (“Congratulatons”, “acount”) plus rush pressure (“Click fast before deleted!!”) are huge warning signs."
+            },
+            {
+              "id": "q4",
+              "question": "Your friend DMs you a strange link out of nowhere. What should you do?",
+              "options": [
+                "Click it straight away because you trust them",
+                "Send them your password to check",
+                "Don’t click — message or ask them another way to check it’s really them",
+                "Share the link in your group chat"
+              ],
+              "correctIndex": 2,
+              "explanation": "Friends’ accounts can be taken over by tricksters. Check using a different way (like talking at school or calling) before trusting a weird link."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Message Detective!",
+            "icon": "mail",
+            "colour": "violet"
+          },
+          "headline": "Case closed, Detective!",
+          "summary": "You can now spot fake messages before they catch you out.",
+          "takeaway": "Pause before you tap: check the sender, watch for rush tricks, and never share your password.",
+          "nextTeaser": "Next up: the sneaky tricks behind dangerous links!"
+        }
+      ]
+    },
+    "adults": {
+      "title": "Phishing: Spotting a Fake Message",
+      "summary": "Dissect suspicious emails, texts and DMs with a repeatable check.",
+      "outcomes": [
+        "Recognise domain mismatches, urgency framing and credential requests",
+        "Practise inspecting a realistic fictional bank alert email",
+        "Verify unexpected messages independently through official channels"
+      ],
+      "preview": "Phishing rarely hacks your device directly — it targets rushed human attention.",
+      "visual": "phishing",
+      "badge": {
+        "name": "Phishing-Proof",
+        "icon": "mail",
+        "colour": "cyan"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "heading": "Hacking people, not computers",
+          "content": "Phishing remains one of the most common ways attackers gain access — not by breaking into your computer, but by persuading you to act quickly. One rushed click can expose credentials, bank details or identity data. The good news: fake messages leave consistent tells."
+        },
+        {
+          "type": "learn",
+          "title": "What phishing actually covers",
+          "visual": "phishing",
+          "content": "A phishing attack is any message — email, SMS (smishing), messaging-app DM or voicemail (vishing) — impersonating a trusted organisation such as your bank, a courier, your workplace or a tax authority. The goal is always the same: get you to click, download, reply or pay.",
+          "bullets": [
+            "Sender domain mismatch — e.g. shopzone-security.alerts.ru instead of shopzone.co.uk",
+            "Generic greetings — “Dear Customer” instead of your actual name",
+            "Manufactured urgency — “Account suspended”, “Final notice”, “Within 2 hours”",
+            "Unexpected links/attachments — invoices or delivery updates you never ordered",
+            "Credential requests — legitimate services never ask you to “verify” a password via a message link"
+          ],
+          "goDeeper": {
+            "title": "Go deeper: Why display names can lie",
+            "content": "Anyone can type “NorthBank Security” into the email display name field. Always inspect the actual sending address and root domain behind the display name — and remember that even an email containing a real logo or matching formatting can be copied in seconds."
+          }
+        },
+        {
+          "type": "spot_danger",
+          "title": "Spot the Danger: Bank Alert Email",
+          "instruction": "Tap anything that seems suspicious. Distinguish clear red flags from clues worth double-checking.",
+          "safetyTakeaway": "Never act from the link inside an urgent alert. Open your official app or type the verified address yourself.",
+          "artifact": {
+            "kind": "email",
+            "brandNote": "Fictional sample bank (NorthBank UK)",
+            "senderName": "NorthBank Security",
+            "senderAddress": "northbank-secure-alerts.com",
+            "subject": "ACTION REQUIRED: Unusual sign-in detected",
+            "hotspots": [
+              {
+                "id": "a_sender",
+                "target": "sender",
+                "text": "northbank-secure-alerts.com",
+                "severity": "strong",
+                "title": "Mismatched sender domain",
+                "explanation": "Strong evidence: this is not northbank.co.uk. The actual domain is the very first thing to inspect."
+              },
+              {
+                "id": "a_greet",
+                "target": "body",
+                "text": "Dear Valued Customer,",
+                "severity": "check",
+                "title": "Generic greeting",
+                "explanation": "Clue to check: your bank normally addresses you by name, though a generic greeting alone isn’t conclusive without other tells."
+              },
+              {
+                "id": "a_urgency",
+                "target": "body",
+                "text": "Verify within 2 hours or access will be permanently removed.",
+                "severity": "strong",
+                "title": "Manufactured deadline",
+                "explanation": "Strong evidence: extreme pressure and threats of permanent loss are designed to stop you thinking clearly."
+              },
+              {
+                "id": "a_link",
+                "target": "cta",
+                "text": "https://bit.ly/nb-verify-99x",
+                "severity": "strong",
+                "title": "Shortened / hidden link",
+                "explanation": "Strong evidence: legitimate banks won’t send you through a shortened link that conceals its real destination."
+              },
+              {
+                "id": "a_creds",
+                "target": "body",
+                "text": "Please confirm your card PIN and online banking password.",
+                "severity": "strong",
+                "title": "Full credential request",
+                "explanation": "Strong evidence: banks never ask for your full PIN and password by email or text. Full stop."
+              }
+            ],
+            "safeDecoy": {
+              "text": "Unusual sign-in alerts can exist in real life.",
+              "explanation": "Good awareness! Real banks *do* send security alerts sometimes — which is why checking the domain and navigating to your banking app independently is the right habit."
+            }
+          }
+        },
+        {
+          "type": "choice_scenario",
+          "title": "Scenario: Unexpected tax refund text",
+          "prompt": "You receive an SMS: “GovTax UK: You are due a tax refund of £384.11. Confirm your details here to receive payment: govtax-refund.top”",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tap the link and enter your bank details — extra money is welcome",
+              "correct": false,
+              "feedbackTitle": "Classic smishing trap",
+              "feedback": "An unsolicited refund combined with an unusual .top domain should immediately raise flags. Submitting details hands them straight to scammers."
+            },
+            {
+              "id": "b",
+              "label": "Ignore and delete the text",
+              "correct": true,
+              "feedbackTitle": "Safe choice",
+              "feedback": "Deleting unsolicited refund texts protects you cleanly. In the UK, you can also forward suspect texts to 7726."
+            },
+            {
+              "id": "c",
+              "label": "Check the official government tax site independently (typed address) or your saved account bookmark",
+              "correct": true,
+              "feedbackTitle": "Best verification habit",
+              "feedback": "Never rely on a link inside the message itself. Verifying via an official channel you locate independently resolves uncertainty safely."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Knowledge check",
+          "questions": [
+            {
+              "id": "aq1",
+              "question": "Which part of an incoming email sender is hardest to fake convincingly?",
+              "options": [
+                "The sender’s display name",
+                "The company logo in the footer",
+                "The actual sending domain (after the @ symbol)",
+                "The greeting line"
+              ],
+              "correctIndex": 2,
+              "explanation": "Display names, logos and signatures can all be copied in seconds. Inspect the true domain carefully."
+            },
+            {
+              "id": "aq2",
+              "question": "Why do phishing messages manufacture urgency?",
+              "options": [
+                "To save server space",
+                "To pressure you into acting before you pause and verify",
+                "Because banks legally must delete accounts within 2 hours",
+                "To improve email delivery speed"
+              ],
+              "correctIndex": 1,
+              "explanation": "Urgency interrupts critical thinking. Treat sudden deadlines as a cue to slow down and verify elsewhere."
+            },
+            {
+              "id": "aq3",
+              "question": "A courier texts a link about a parcel you don’t remember ordering. Safest response?",
+              "options": [
+                "Tap the link to see what it is",
+                "Reply with your postcode so they can confirm",
+                "Do not click — check via the courier’s official app or an existing tracking number",
+                "Pay the small redelivery fee just in case"
+              ],
+              "correctIndex": 2,
+              "explanation": "Unexpected parcel fees are a widespread smishing pattern. Always verify outside the text message."
+            },
+            {
+              "id": "aq4",
+              "question": "True or false: If an email contains a company’s real logo and exact colours, it must be genuine.",
+              "options": ["True", "False"],
+              "correctIndex": 1,
+              "explanation": "False. Visual branding is trivial to copy. Judge authenticity by the domain and the action requested."
+            },
+            {
+              "id": "aq5",
+              "question": "Your manager emails unexpectedly asking you to urgently purchase gift cards for a client. What should you do first?",
+              "options": [
+                "Buy them right away so you don’t miss the deadline",
+                "Reply to the same email asking for confirmation",
+                "Contact your manager via a separate, known channel (like a phone call or verified chat)",
+                "Send a photo of your own bank card instead"
+              ],
+              "correctIndex": 2,
+              "explanation": "Replying to a spoofed email just talks to the attacker. Always confirm unusual financial requests out-of-band."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Phishing-Proof",
+            "icon": "mail",
+            "colour": "cyan"
+          },
+          "headline": "Sharp eye!",
+          "summary": "You can dissect a phishing attempt in seconds across email, SMS and chat.",
+          "takeaway": "When a message feels urgent or asks for credentials, step outside the message and verify independently.",
+          "nextTeaser": "Next: dangerous links, lookalike URLs and the psychology behind why smart people click."
+        }
+      ]
+    }
+  }
+}

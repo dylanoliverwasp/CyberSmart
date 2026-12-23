@@ -1,0 +1,314 @@
+{
+  "id": "safe-downloads",
+  "number": "7",
+  "track": "core",
+  "estimatedMinutes": 5,
+  "availableModes": ["kids", "adults"],
+  "icon": "download",
+  "colour": "cyan",
+  "modes": {
+    "kids": {
+      "title": "Safe Downloads & App Permissions",
+      "summary": "Spot sketchy games and apps that ask for permissions they don’t need.",
+      "outcomes": [
+        "Know to stick to official app stores (with an adult’s OK)",
+        "Spot apps asking for silly permissions they don’t need",
+        "Avoid “free cheat” or “mod” download links from strangers"
+      ],
+      "preview": "Why would a simple torch app want to read your contacts and record your microphone?!",
+      "visual": "shield",
+      "badge": {
+        "name": "App Guardian!",
+        "icon": "download",
+        "colour": "cyan"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "emoji": "🔦",
+          "heading": "A noisy torch app?",
+          "content": "Imagine downloading a simple torch app — and it asks to see your contacts, track where you live and use your microphone! Wait a minute… a torch just needs the light! Today you’ll spot apps asking for too much."
+        },
+        {
+          "type": "learn",
+          "title": "2 rules for safe downloads",
+          "visual": "shield",
+          "content": "Keep your phone, tablet and computer happy with two easy checks:",
+          "bullets": [
+            "Only download from the official app store — and always check with a trusted adult first",
+            "Skip “FREE cheats”, “unlimited gems” or “cracked game” downloads — they often hide sneaky bugs"
+          ],
+          "keyPoint": "When an app asks for a permission, ask: “Does it REALLY need that to do its job?”"
+        },
+        {
+          "type": "tap_reveal",
+          "title": "Need it or Nosy?",
+          "instruction": "Tap each app permission request to decide if it makes sense or feels nosy!",
+          "items": [
+            {
+              "id": "sd1",
+              "label": "A camera app asking for Camera access",
+              "verdict": "safe",
+              "badgeText": "Makes sense!",
+              "reveal": "A camera app obviously needs the camera to take photos. Fair request!"
+            },
+            {
+              "id": "sd2",
+              "label": "A calculator app asking for Contacts & Microphone",
+              "verdict": "weak",
+              "badgeText": "Super nosy!",
+              "reveal": "A calculator only does maths! Say NO and delete sketchy apps asking for extras they don’t need."
+            },
+            {
+              "id": "sd3",
+              "label": "A colouring game asking for Precise Location",
+              "verdict": "weak",
+              "badgeText": "Nosy!",
+              "reveal": "Drawing rainbows doesn’t need to know where your house is. Deny location access!"
+            }
+          ]
+        },
+        {
+          "type": "choice_scenario",
+          "title": "What would you do?",
+          "prompt": "A video says: “Download this secret mod file from my website to unlock every paid skin for FREE!”",
+          "options": [
+            {
+              "id": "a",
+              "label": "Download it fast before the video disappears",
+              "correct": false,
+              "feedbackTitle": "Big trap!",
+              "feedback": "Random “free mod” files outside official stores are one of the top ways tricksters sneak bad software onto devices or steal game accounts."
+            },
+            {
+              "id": "b",
+              "label": "Skip the download — stick to the official app store and ask an adult if unsure",
+              "correct": true,
+              "feedbackTitle": "App Guardian move!",
+              "feedback": "Your device and your game account stay safe and clean."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Quick Quiz",
+          "questions": [
+            {
+              "id": "q1",
+              "question": "Where is the safest place to download apps and games?",
+              "options": [
+                "Random links in video comments",
+                "The official app store, with a trusted adult’s permission",
+                "Pop-up ads promising free coins",
+                "Mystery files sent by strangers"
+              ],
+              "correctIndex": 1,
+              "explanation": "Official stores screen apps much more closely than random download websites."
+            },
+            {
+              "id": "q2",
+              "question": "Why should a simple colouring app NOT need your microphone?",
+              "options": [
+                "Colours don’t make sound — it doesn’t need that permission to work",
+                "Microphones turn colours grey",
+                "Tablets don’t have microphones",
+                "Actually, every app needs the microphone"
+              ],
+              "correctIndex": 0,
+              "explanation": "Only allow permissions that clearly match what the app does."
+            },
+            {
+              "id": "q3",
+              "question": "What is often hiding inside “free cheat” or “unlimited gems” downloads?",
+              "options": [
+                "Official developer gifts",
+                "Sneaky traps that can steal accounts or harm your device",
+                "Free battery power",
+                "Homework helpers"
+              ],
+              "correctIndex": 1,
+              "explanation": "Free cheat downloads are classic bait used by tricksters."
+            },
+            {
+              "id": "q4",
+              "question": "What should you do if an app pops up asking for a permission you don’t understand?",
+              "options": [
+                "Tap Allow straight away",
+                "Tap Don’t Allow and ask a trusted adult",
+                "Delete your device password",
+                "Send a screenshot to a stranger"
+              ],
+              "correctIndex": 1,
+              "explanation": "Saying “Don’t Allow” is always the safe choice while you check what it’s for."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "App Guardian!",
+            "icon": "download",
+            "colour": "cyan"
+          },
+          "headline": "Nosy apps blocked!",
+          "summary": "You know how to choose safe downloads and say no to greedy permissions.",
+          "takeaway": "Stick to official stores, skip “free mods”, and only allow permissions an app truly needs.",
+          "nextTeaser": "Next up: building healthy screen-time habits and balance!"
+        }
+      ]
+    },
+    "adults": {
+      "title": "Safe Downloads & App Permissions",
+      "summary": "Evaluate unfamiliar apps, sideloading risks and overreaching permissions.",
+      "outcomes": [
+        "Apply simple checks before installing apps or browser extensions",
+        "Follow least-privilege habits for phone and laptop permissions",
+        "Recognise common malicious-download disguises (cracked software, fake updates)"
+      ],
+      "preview": "Every extra app and browser extension is software you’re trusting with your data and attention.",
+      "visual": "shield",
+      "badge": {
+        "name": "Permission Pilot",
+        "icon": "download",
+        "colour": "cyan"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "heading": "Convenience vs trust",
+          "content": "We install dozens of apps and browser extensions without thinking twice — yet a single dodgy download or fake “browser update” can expose passwords, contacts or banking notifications. Safe habits take seconds per install."
+        },
+        {
+          "type": "learn",
+          "title": "Before you hit Install",
+          "visual": "shield",
+          "content": "Run a quick three-part sanity check on any new app, utility or extension:",
+          "bullets": [
+            "Source: use official app stores or the developer’s genuine website — avoid cracked installers and pirated tools",
+            "Developer & reviews: check the publisher name, install history and recent critical reviews",
+            "Permissions: apply least privilege — deny camera, mic, SMS, contacts or accessibility access unless the feature genuinely requires it"
+          ],
+          "goDeeper": {
+            "title": "Go deeper: Browser extensions & updates",
+            "content": "Browser extensions can often read everything on every page you visit. Keep only extensions you actively rely on, delete unused ones, and enable automatic OS and browser updates so known flaws get patched promptly."
+          }
+        },
+        {
+          "type": "tap_reveal",
+          "title": "Evaluate these install prompts",
+          "instruction": "Tap each prompt to inspect whether it’s reasonable or a red flag.",
+          "items": [
+            {
+              "id": "asd1",
+              "label": "Pop-up on a film site: “Your browser is out of date — click here to download Update.exe”",
+              "verdict": "weak",
+              "badgeText": "Classic fake update",
+              "reveal": "Websites never deliver legitimate browser updates as random pop-up downloads. Always update through your browser’s built-in settings."
+            },
+            {
+              "id": "asd2",
+              "label": "Video-call app requesting camera & microphone while using the app",
+              "verdict": "safe",
+              "badgeText": "Appropriate",
+              "reveal": "Using “While using the app” grants just the permissions needed for calls without background access."
+            },
+            {
+              "id": "asd3",
+              "label": "Free PDF viewer asking for Android Accessibility / Screen Overlay control",
+              "verdict": "weak",
+              "badgeText": "High-risk request",
+              "reveal": "Accessibility permissions let an app read your screen and tap buttons on your behalf — a major red flag in unrelated utility apps."
+            }
+          ]
+        },
+        {
+          "type": "choice_scenario",
+          "title": "Scenario: “Free pro version” installer",
+          "prompt": "You need a paid photo editor for one weekend project and find a forum post offering a “free unlocked installer” if you disable security warnings.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Disable the warning temporarily and install it",
+              "correct": false,
+              "feedbackTitle": "High risk",
+              "feedback": "Asking you to disable built-in OS security checks is a glaring warning sign — cracked installers frequently bundle silent infostealers."
+            },
+            {
+              "id": "b",
+              "label": "Use an official free trial or a reputable free/open-source alternative instead",
+              "correct": true,
+              "feedbackTitle": "Smart and safe",
+              "feedback": "You complete the project cleanly without inviting untrusted code onto your device."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Knowledge check",
+          "questions": [
+            {
+              "id": "aq1",
+              "question": "How should you update your web browser or operating system?",
+              "options": [
+                "Via pop-up banners on websites you visit",
+                "Through the device or browser’s built-in update settings",
+                "From a link in a forwarded email",
+                "Avoid updates altogether"
+              ],
+              "correctIndex": 1,
+              "explanation": "Fake update pop-ups are a common delivery trick for malicious downloads. Always update directly via built-in settings."
+            },
+            {
+              "id": "aq2",
+              "question": "What does “least privilege” mean for app permissions?",
+              "options": [
+                "Granting every app all permissions for convenience",
+                "Giving an app only the minimum permissions needed for the feature you use",
+                "Only using free apps",
+                "Never installing more than five apps"
+              ],
+              "correctIndex": 1,
+              "explanation": "Using “While using the app” and declining unrelated requests limits exposure cleanly."
+            },
+            {
+              "id": "aq3",
+              "question": "Why should you periodically prune unused browser extensions?",
+              "options": [
+                "Extensions can often read page content and may be sold or abused later",
+                "Extensions always expire after 7 days",
+                "They void your laptop warranty",
+                "They stop HTTPS padlocks from showing"
+              ],
+              "correctIndex": 0,
+              "explanation": "Fewer extensions mean a smaller attack surface and less broad access to sensitive sites you browse."
+            },
+            {
+              "id": "aq4",
+              "question": "Which permission request is the biggest red flag in a simple torch or wallpaper app?",
+              "options": [
+                "Screen brightness control",
+                "Accessibility access or permission to read SMS messages",
+                "Storage for a single saved wallpaper image",
+                "Basic dark-mode preference"
+              ],
+              "correctIndex": 1,
+              "explanation": "SMS and Accessibility permissions can expose one-time 2FA codes and banking screens — never grant them to unrelated utilities."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Permission Pilot",
+            "icon": "download",
+            "colour": "cyan"
+          },
+          "headline": "Tighter permissions achieved",
+          "summary": "You know how to vet downloads and grant access deliberately.",
+          "takeaway": "Skip unofficial installers and prune unused apps and browser extensions every few months.",
+          "nextTeaser": "Next: balancing screen time and building healthier digital habits."
+        }
+      ]
+    }
+  }
+}

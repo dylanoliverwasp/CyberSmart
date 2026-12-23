@@ -1,0 +1,311 @@
+{
+  "id": "screen-time",
+  "number": "8",
+  "track": "core",
+  "estimatedMinutes": 4,
+  "availableModes": ["kids", "adults"],
+  "icon": "clock",
+  "colour": "sky",
+  "modes": {
+    "kids": {
+      "title": "Screen Time & Healthy Habits",
+      "summary": "Keep screens fun by taking breaks, sleeping well and staying in charge.",
+      "outcomes": [
+        "Notice how apps try to keep you scrolling for “just one more”",
+        "Try simple breaks to rest your eyes and brain",
+        "Set easy habits around bedtime and screen balance"
+      ],
+      "preview": "Ever meant to watch one short video… and suddenly an hour vanished?",
+      "visual": "shield",
+      "badge": {
+        "name": "Balance Boss!",
+        "icon": "clock",
+        "colour": "sky"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "emoji": "⏰",
+          "heading": "Where did the hour go?",
+          "content": "Have you ever opened a game or video app for “just five minutes” — and suddenly dinner is ready and your eyes feel tired? Apps are built to keep pulling you back. Today you’ll learn how to stay the boss of your screen!"
+        },
+        {
+          "type": "learn",
+          "title": "How apps grab your attention",
+          "visual": "shield",
+          "content": "Many games and video apps use sneaky design tricks to keep you watching:",
+          "bullets": [
+            "Autoplay — the next video starts before you even decide to watch",
+            "Infinite scroll — there’s never a bottom to the page",
+            "Loud streaks & pop-ups — making you feel guilty if you stop"
+          ],
+          "keyPoint": "You’re allowed to press pause! Fun feels best when YOU choose when to stop."
+        },
+        {
+          "type": "tap_reveal",
+          "title": "Screen Check: Healthy or Too Much?",
+          "instruction": "Tap each everyday habit to see how it affects your energy.",
+          "items": [
+            {
+              "id": "st1",
+              "label": "Looking across the room for 20 seconds after 20 minutes of screen time",
+              "verdict": "safe",
+              "badgeText": "Eye saver!",
+              "reveal": "Yes! The 20-20-20 rule gives tired eyes a quick mini-holiday so they stay comfy."
+            },
+            {
+              "id": "st2",
+              "label": "Watching videos right under the duvet past bedtime",
+              "verdict": "weak",
+              "badgeText": "Sleep stealer",
+              "reveal": "Bright screens and exciting videos trick your brain into staying awake. Charging outside the bedroom helps you sleep better!"
+            },
+            {
+              "id": "st3",
+              "label": "Turning off autoplay so you pick one video at a time",
+              "verdict": "safe",
+              "badgeText": "You’re the boss!",
+              "reveal": "Brilliant habit! You choose what to watch instead of getting pulled down a rabbit hole."
+            }
+          ]
+        },
+        {
+          "type": "choice_scenario",
+          "title": "What would you do?",
+          "prompt": "A game sends a pop-up: “LOG IN NOW or lose your daily reward!” — right when you’re playing football outside with friends.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Drop everything and rush inside so you don’t miss a digital coin",
+              "correct": false,
+              "feedbackTitle": "The app is bossing you around",
+              "feedback": "Games will still be there later — real-life fun with friends matters way more than a fake timer."
+            },
+            {
+              "id": "b",
+              "label": "Ignore the pop-up and enjoy playing outside — the game can wait",
+              "correct": true,
+              "feedbackTitle": "Balance Boss!",
+              "feedback": "You stayed in charge of your own time. Real fun wins every time!"
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Quick Quiz",
+          "questions": [
+            {
+              "id": "q1",
+              "question": "Why do many apps have “autoplay” turned on?",
+              "options": [
+                "To keep you watching longer without pausing to decide",
+                "To give your eyes a rest",
+                "To help you fall asleep faster",
+                "To save battery power"
+              ],
+              "correctIndex": 0,
+              "explanation": "Autoplay removes natural stopping points so you keep scrolling automatically."
+            },
+            {
+              "id": "q2",
+              "question": "What’s a great simple habit to help your eyes during screen time?",
+              "options": [
+                "Stare closer at the screen",
+                "Take short breaks and look away into the distance (like the 20-20-20 rule)",
+                "Never blink during a game",
+                "Turn up the brightness to maximum in a dark room"
+              ],
+              "correctIndex": 1,
+              "explanation": "Short distance breaks every 20 minutes give your eyes a real break."
+            },
+            {
+              "id": "q3",
+              "question": "What helps you get better sleep at night?",
+              "options": [
+                "Watching exciting clips under the blanket",
+                "Putting screens away before bedtime",
+                "Keeping game notifications loud overnight",
+                "Playing right up until midnight"
+              ],
+              "correctIndex": 1,
+              "explanation": "A calm screen-free wind-down before bed helps your brain rest properly."
+            },
+            {
+              "id": "q4",
+              "question": "True or false: Good digital habits mean never using screens at all.",
+              "options": ["True", "False"],
+              "correctIndex": 1,
+              "explanation": "False! Screens are great for learning, games and chatting — healthy balance just means YOU stay in charge."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Balance Boss!",
+            "icon": "clock",
+            "colour": "sky"
+          },
+          "headline": "Core Path complete — Balance Boss!",
+          "summary": "You’ve finished all core CyberSmart missions! Check out your bonus track whenever you’re ready.",
+          "takeaway": "Turn off autoplay, take quick eye breaks and keep bedtime screen-free.",
+          "nextTeaser": "Bonus mission available: Cyberbullying & Being Kind Online!"
+        }
+      ]
+    },
+    "adults": {
+      "title": "Screen Time & Mindful Digital Habits",
+      "summary": "Spot attention-capture design and build sustainable everyday tech boundaries.",
+      "outcomes": [
+        "Recognise persuasive design loops (autoplay, endless feeds, notification bursts)",
+        "Protect deep focus and sleep quality with small friction tweaks",
+        "Notice how fatigue and distraction make phishing mistakes more likely"
+      ],
+      "preview": "Digital wellbeing isn’t just about focus — tired, distracted scrolling is also when scams slip past you.",
+      "visual": "shield",
+      "badge": {
+        "name": "Mindful Digitalist",
+        "icon": "clock",
+        "colour": "sky"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "heading": "Tired attention is easier to exploit",
+          "content": "Online safety isn’t only about domains and passwords. Late-night fatigue, constant notification switching and endless feeds drain focus — and rushed, tired moments are precisely when convincing phishing messages catch people off guard."
+        },
+        {
+          "type": "learn",
+          "title": "Designing gentle friction back into your day",
+          "visual": "shield",
+          "content": "You don’t need strict digital detoxes. Small environmental tweaks do most of the heavy lifting:",
+          "bullets": [
+            "Silence non-human notifications — keep alerts for real people, urgent messages and calendars",
+            "Disable autoplay & infinite cues where settings allow",
+            "Add a buffer around sleep — park phones outside arm’s reach or enable Focus / Wind Down schedules",
+            "Keep high-stakes decisions (banking, work approvals, shopping) out of sleepy late-night scrolling"
+          ],
+          "goDeeper": {
+            "title": "Go deeper: The 20-20-20 eye habit",
+            "content": "Every 20 minutes of screen focus, glance at something roughly 20 feet away for 20 seconds. Pair it with a quick posture reset and a sip of water to keep long desk sessions comfortable."
+          }
+        },
+        {
+          "type": "tap_reveal",
+          "title": "Spot the attention trap",
+          "instruction": "Tap each everyday feature to see how it shapes habit loops.",
+          "items": [
+            {
+              "id": "ast1",
+              "label": "Red unread-count badges on 12 entertainment apps",
+              "verdict": "weak",
+              "badgeText": "Urgency cue",
+              "reveal": "Badge dots create artificial urgency to “clear” them. Turning off badges for non-essential apps removes constant visual pull."
+            },
+            {
+              "id": "ast2",
+              "label": "Scheduled Do Not Disturb during sleep & focused work",
+              "verdict": "safe",
+              "badgeText": "Protective boundary",
+              "reveal": "Lets urgent contacts ring through while eliminating background ping interruptions."
+            },
+            {
+              "id": "ast3",
+              "label": "Making bank/security decisions at 11:45 pm while half asleep",
+              "verdict": "weak",
+              "badgeText": "Higher error risk",
+              "reveal": "Scam messages often feel more convincing when tired. Deferring unexpected financial requests until morning helps logic win."
+            }
+          ]
+        },
+        {
+          "type": "choice_scenario",
+          "title": "Scenario: Constant work pings",
+          "prompt": "You notice you check chat notifications every 3 minutes, feel mentally scattered and nearly clicked a suspicious invoice link while rushing between messages.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Try harder to stay alert with willpower alone",
+              "correct": false,
+              "feedbackTitle": "Environment beats willpower",
+              "feedback": "Rapid context-switching wears down judgement fast; small settings changes work much more reliably."
+            },
+            {
+              "id": "b",
+              "label": "Mute noisy channels, batch-check messages in scheduled windows and pause before opening links",
+              "correct": true,
+              "feedbackTitle": "Sustainable habit",
+              "feedback": "Batching attention restores calm focus — making both productivity and phishing detection noticeably sharper."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Knowledge check",
+          "questions": [
+            {
+              "id": "aq1",
+              "question": "How does mindful screen hygiene support everyday cybersecurity?",
+              "options": [
+                "It encrypts your Wi-Fi automatically",
+                "Reduced fatigue and distraction help you pause and spot suspicious requests",
+                "It removes the need for 2FA",
+                "It blocks all emails after 6 pm"
+              ],
+              "correctIndex": 1,
+              "explanation": "Scammers benefit from rushed, tired attention. Protecting calm focus is a real security advantage."
+            },
+            {
+              "id": "aq2",
+              "question": "Which notification change usually cuts distraction without missing what matters?",
+              "options": [
+                "Keeping every promotional alert turned on",
+                "Allowing alerts from real people/urgent apps and muting non-essential apps",
+                "Putting your phone in airplane mode permanently",
+                "Checking your phone every 2 minutes instead"
+              ],
+              "correctIndex": 1,
+              "explanation": "Keeping signal high and noise low reduces reflexive phone checking."
+            },
+            {
+              "id": "aq3",
+              "question": "Why is postponing unexpected financial or account-alert decisions until morning helpful?",
+              "options": [
+                "Tired judgement misses subtle red flags that stand out clearly when rested",
+                "Banks only allow passwords during lunch",
+                "Scam links expire automatically every night",
+                "Web browsers only work in daylight"
+              ],
+              "correctIndex": 0,
+              "explanation": "Giving yourself rest and daylight defuses manufactured urgency instantly."
+            },
+            {
+              "id": "aq4",
+              "question": "What is the aim of healthy digital habits?",
+              "options": [
+                "Eliminating technology completely",
+                "Staying intentional and in control of when and why you engage",
+                "Checking every feed once per hour",
+                "Memorising ten productivity apps"
+              ],
+              "correctIndex": 1,
+              "explanation": "Technology should serve your goals and wellbeing — not hijack your attention."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Mindful Digitalist",
+            "icon": "clock",
+            "colour": "sky"
+          },
+          "headline": "Core Path complete!",
+          "summary": "You’ve completed every core CyberSmart module. Explore the optional bonus tracks anytime.",
+          "takeaway": "Keep notifications intentional, rest regularly and handle urgent alerts with fresh attention.",
+          "nextTeaser": "Optional bonus tracks ready: Public Wi-Fi, AI Scams & Deepfakes, and Digital Kindness."
+        }
+      ]
+    }
+  }
+}

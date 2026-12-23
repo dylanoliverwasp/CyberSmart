@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  html.text-large {
+    font-size: 18px;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #0f172a;
+    background-color: #f8fafc;
+    overflow-x: hidden;
+  }
+
+  /* High-visibility keyboard focus rings */
+  *:focus-visible {
+    outline: 3px solid #0284c7;
+    outline-offset: 2px;
+  }
+
+  .mode-kids *:focus-visible {
+    outline: 3px solid #7c3aed;
+    outline-offset: 2px;
+  }
+
+  /* High contrast enhancement toggle */
+  html.high-contrast {
+    filter: contrast(1.08);
+  }
+  html.high-contrast *:focus-visible {
+    outline-width: 4px;
+    outline-offset: 3px;
+  }
+}
+
+/* Reduced motion support (both OS preference and manual app toggle) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Minimum touch target helper */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Kids playful background dots (very subtle, preserves whitespace) */
+.bg-kids-canvas {
+  background-color: #fffbf2;
+  background-image: radial-gradient(rgba(250, 204, 21, 0.14) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+/* Adult clean surface */
+.bg-adult-canvas {
+  background-color: #f8fafc;
+}
+
+/* Hotspot subtle pulse ring for Spot-the-Danger discovery cues */
+.hotspot-btn {
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.hotspot-btn:hover {
+  transform: translateY(-1px);
+}

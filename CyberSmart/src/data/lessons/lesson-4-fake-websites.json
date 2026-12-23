@@ -1,0 +1,361 @@
+{
+  "id": "fake-websites",
+  "number": "4",
+  "track": "core",
+  "estimatedMinutes": 5,
+  "availableModes": ["kids", "adults"],
+  "icon": "shopping",
+  "colour": "sun",
+  "modes": {
+    "kids": {
+      "title": "Spotting Fake Websites & Safe Shopping",
+      "summary": "Check if a shop or game store is real before anyone clicks “Buy”.",
+      "outcomes": [
+        "Spot signs of a copycat shopping website",
+        "Learn why the padlock icon alone doesn’t prove a site is safe",
+        "Know to always check with a trusted adult before buying online"
+      ],
+      "preview": "Brand-new trainers for £5?! Let’s check whether this website is real or a copycat.",
+      "visual": "shopping",
+      "badge": {
+        "name": "Smart Shopper!",
+        "icon": "shopping",
+        "colour": "sun"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "emoji": "🛍️",
+          "heading": "Too cheap to be real?",
+          "content": "You spot your dream trainers online for £5 instead of £90 — with a giant flashing timer: “ONLY 2 MINUTES LEFT!” Hold on! Before asking an adult to buy anything, let’s check if the website is real or a sneaky copycat."
+        },
+        {
+          "type": "learn",
+          "title": "The copycat website checklist",
+          "visual": "shopping",
+          "content": "Tricksters build fake shops that look shiny and real at first glance. Check these clues before trusting any website:",
+          "bullets": [
+            "Check the web address spelling carefully — no sneaky extra letters or .top endings",
+            "Wildly cheap prices (90% off brand-new items) are usually bait",
+            "No real contact address, lots of typos or blurry pictures",
+            "Remember: a padlock icon only locks the connection — fake sites can have padlocks too!"
+          ],
+          "keyPoint": "Rule for kids: always ask a parent or trusted adult before buying or entering card details."
+        },
+        {
+          "type": "spot_danger",
+          "title": "Spot the Danger: Fake Trainer Shop",
+          "instruction": "Tap anything that looks fishy on this fictional online store page.",
+          "safetyTakeaway": "Flashy countdown timers, crazy prices and weird web addresses are classic fake-shop clues.",
+          "artifact": {
+            "kind": "website",
+            "brandNote": "Fictional sample shop",
+            "url": "https://super-kicks-outlet-deals.top/flash",
+            "subject": "SUPER KICKS MEGA SALE",
+            "hasPadlock": true,
+            "hotspots": [
+              {
+                "id": "kw_url",
+                "target": "url",
+                "text": "super-kicks-outlet-deals.top",
+                "severity": "strong",
+                "title": "Suspicious web address",
+                "explanation": "That long hyphenated address ending in .top doesn’t match the real brand’s official website!"
+              },
+              {
+                "id": "kw_price",
+                "target": "body",
+                "text": "£90 Limited Trainers — NOW £4.99!!",
+                "severity": "strong",
+                "title": "Too good to be true",
+                "explanation": "A 95% discount on brand-new popular trainers is almost certainly a fake shop trying to steal payment details."
+              },
+              {
+                "id": "kw_timer",
+                "target": "body",
+                "text": "HURRY! Sale ends in 01:42 — NO REFUNDS",
+                "severity": "strong",
+                "title": "Pressure + no refunds",
+                "explanation": "Countdown timers rush you into buying without checking, and “no refunds” is a big warning sign."
+              },
+              {
+                "id": "kw_pay",
+                "target": "cta",
+                "text": "Pay by instant bank transfer or gift card only",
+                "severity": "strong",
+                "title": "Unsafe payment method",
+                "explanation": "Real shops accept safe protected card payments — never demand gift cards!"
+              }
+            ],
+            "safeDecoy": {
+              "text": "🔒 Padlock icon in the address bar",
+              "explanation": "Good catch to check! A padlock just keeps data scrambled while travelling — tricksters can put padlocks on fake websites too!"
+            }
+          }
+        },
+        {
+          "type": "choice_scenario",
+          "title": "What would you do?",
+          "prompt": "A pop-up ad shows a cool game hoodie for £2 with free shipping if you order in the next 5 minutes.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Ask to borrow a parent’s bank card quickly before the timer hits zero",
+              "correct": false,
+              "feedbackTitle": "Slow down!",
+              "feedback": "Those countdown timers often reset forever! Rushing is exactly what fake shops want."
+            },
+            {
+              "id": "b",
+              "label": "Check with a trusted adult and look up the real brand website instead",
+              "correct": true,
+              "feedbackTitle": "Brilliant move!",
+              "feedback": "Checking the official store together keeps money and card details safe."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Quick Quiz",
+          "questions": [
+            {
+              "id": "q1",
+              "question": "If a website has a little padlock next to the address, does that prove it’s trustworthy?",
+              "options": [
+                "Yes — fake sites can never have a padlock",
+                "No — it only means the connection is locked; fake shops can have padlocks too"
+              ],
+              "correctIndex": 1,
+              "explanation": "Padlocks are helpful, but scammers can get them easily too. Always check the real web address and reviews!"
+            },
+            {
+              "id": "q2",
+              "question": "Which price is the biggest clue a shop might be fake?",
+              "options": [
+                "10% off during a holiday sale",
+                "Brand-new £100 trainers for £5",
+                "Free delivery when you spend £40",
+                "A normal £25 hoodie"
+              ],
+              "correctIndex": 1,
+              "explanation": "If a deal looks way too good to be true, it usually is!"
+            },
+            {
+              "id": "q3",
+              "question": "Which payment method should make you stop and say no?",
+              "options": [
+                "Asking a parent to pay at a trusted official shop",
+                "A website demanding gift cards only",
+                "Using a real protected shop checkout",
+                "Buying from a store you already know"
+              ],
+              "correctIndex": 1,
+              "explanation": "Real online shops don’t demand payment in gift cards — once sent, that money can’t be recovered."
+            },
+            {
+              "id": "q4",
+              "question": "What should you always do before buying something online?",
+              "options": [
+                "Check with a parent or trusted adult first",
+                "Rush before the countdown timer ends",
+                "Click every pop-up ad to compare",
+                "Share your card photo in a chat"
+              ],
+              "correctIndex": 0,
+              "explanation": "Checking with a trusted adult helps spot copycat stores before anything goes wrong."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Smart Shopper!",
+            "icon": "shopping",
+            "colour": "sun"
+          },
+          "headline": "Super smart shopper!",
+          "summary": "You can spot fake stores and look past flashy countdown traps.",
+          "takeaway": "A padlock isn’t proof a shop is real — always check the web address and ask an adult before buying.",
+          "nextTeaser": "Next up: what to do calmly if something goes wrong online!"
+        }
+      ]
+    },
+    "adults": {
+      "title": "Fake Websites & Safe Online Shopping",
+      "summary": "Verify unfamiliar retailers, debunk padlock myths and protect payments.",
+      "outcomes": [
+        "Run a fast legitimacy check on unfamiliar online stores",
+        "Understand what HTTPS/padlocks actually confirm (and what they don’t)",
+        "Choose payment methods that protect you if a transaction fails"
+      ],
+      "preview": "Cloned storefronts rank in search ads and social feeds — a quick verification check prevents costly mistakes.",
+      "visual": "shopping",
+      "badge": {
+        "name": "Checkout Check",
+        "icon": "shopping",
+        "colour": "sun"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "heading": "When fake stores look professional",
+          "content": "Modern scam storefronts rarely look broken. They buy social-media ads, clone genuine photography and display a tidy browser padlock. The good news: a 30-second verification routine separates genuine retailers from disposable clones."
+        },
+        {
+          "type": "learn",
+          "title": "The 4-point legitimacy check",
+          "visual": "shopping",
+          "content": "Before entering payment details on a retailer you haven’t used before, pause and inspect:",
+          "bullets": [
+            "Domain accuracy — look for subtle misspellings, hyphens or unusual TLDs (.top, .shop)",
+            "Real-world footprint — check independent reviews (not just on-site testimonials) and verifiable UK/company address",
+            "Pricing & terms — extreme discounts paired with vague returns policies or copied policies",
+            "Payment rails — favour credit cards (Section 75 protection in the UK for £100–£30,000) or protected payment services over bank transfers"
+          ],
+          "goDeeper": {
+            "title": "Go deeper: Why HTTPS padlocks mislead shoppers",
+            "content": "HTTPS encrypts data in transit between your browser and the site — stopping eavesdroppers on the network. It says nothing about who runs the site. Automated certificate tools hand out padlocks to scam domains in minutes."
+          }
+        },
+        {
+          "type": "spot_danger",
+          "title": "Spot the Danger: Social Ad Storefront",
+          "instruction": "Tap the warning signs on this unfamiliar fictional store checkout page.",
+          "safetyTakeaway": "Independent reviews, accurate domains and protected payment methods beat glossy design and padlocks every time.",
+          "artifact": {
+            "kind": "website",
+            "brandNote": "Fictional sample storefront",
+            "url": "https://nordic-brew-uk-clearance.shop/checkout",
+            "subject": "NordicBrew Espresso — Clearance Event",
+            "hasPadlock": true,
+            "hotspots": [
+              {
+                "id": "aw_url",
+                "target": "url",
+                "text": "nordic-brew-uk-clearance.shop",
+                "severity": "strong",
+                "title": "Clone domain pattern",
+                "explanation": "Strong evidence: brand name stuffed with “uk-clearance” on an unfamiliar .shop domain rather than the official brand domain."
+              },
+              {
+                "id": "aw_price",
+                "target": "body",
+                "text": "£650 Espresso Machine — £79 (Today only!)",
+                "severity": "strong",
+                "title": "Implausible discount + urgency",
+                "explanation": "Strong evidence: an 88% discount on high-demand goods combined with artificial same-day urgency."
+              },
+              {
+                "id": "aw_contact",
+                "target": "body",
+                "text": "Support: sales.desk22@freemail.example (no postal address)",
+                "severity": "check",
+                "title": "Missing business identity",
+                "explanation": "Clue to check: UK/EU online retailers are expected to display a physical business address and clear contact details."
+              },
+              {
+                "id": "aw_pay",
+                "target": "cta",
+                "text": "Save £10 extra — Pay via direct bank transfer",
+                "severity": "strong",
+                "title": "Pushing unprotected payment",
+                "explanation": "Strong evidence: nudging buyers away from card chargeback or Section 75 protection removes your safety net."
+              }
+            ],
+            "safeDecoy": {
+              "text": "🔒 Browser shows HTTPS padlock",
+              "explanation": "Remember: the padlock encrypts the connection to *whoever* owns the site — it does not verify that the seller is genuine."
+            }
+          }
+        },
+        {
+          "type": "choice_scenario",
+          "title": "Scenario: Unfamiliar boutique",
+          "prompt": "You find a jacket you like on an unfamiliar retailer advertised on social media. The price is a reasonable 20% off, and they accept cards. What should you do before paying?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Assume it’s legit because the discount isn’t extreme and there’s a padlock",
+              "correct": false,
+              "feedbackTitle": "Not quite enough verification",
+              "feedback": "More convincing scam stores deliberately use realistic 15–30% discounts to avoid raising alarms."
+            },
+            {
+              "id": "b",
+              "label": "Search the store name + “reviews” independently, check company details and returns policy, and pay via a protected card method",
+              "correct": true,
+              "feedbackTitle": "Balanced verification habit",
+              "feedback": "You don’t need to avoid every new shop — just confirm independent reputation and keep buyer protection intact."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Knowledge check",
+          "questions": [
+            {
+              "id": "aq1",
+              "question": "What does an HTTPS padlock icon actually confirm?",
+              "options": [
+                "The company is registered and trustworthy",
+                "The connection between your browser and the site is encrypted",
+                "Independent reviewers recommend the seller",
+                "Your purchase is guaranteed refundable"
+              ],
+              "correctIndex": 1,
+              "explanation": "HTTPS protects data in transit, not seller integrity. Scam sites use HTTPS padlocks routinely."
+            },
+            {
+              "id": "aq2",
+              "question": "Which payment method generally offers the weakest buyer protection for an online purchase?",
+              "options": [
+                "Credit card",
+                "Debit card with chargeback",
+                "Protected platform checkout",
+                "Direct bank transfer to a stranger"
+              ],
+              "correctIndex": 3,
+              "explanation": "Direct bank transfers and gift cards are extremely difficult to reverse if goods never arrive."
+            },
+            {
+              "id": "aq3",
+              "question": "Where should you look for trustworthy reviews of an unfamiliar online store?",
+              "options": [
+                "Only the 5-star testimonials printed on the store’s own homepage",
+                "Independent third-party review sources you search yourself",
+                "The countdown timer banner",
+                "A DM from the seller"
+              ],
+              "correctIndex": 1,
+              "explanation": "On-site reviews are easily fabricated; check independent sources and look closely at recent complaints."
+            },
+            {
+              "id": "aq4",
+              "question": "Why are fake clearance sites increasingly mimicking modest 20–30% discounts?",
+              "options": [
+                "Because extreme 90% discounts trigger suspicion more easily",
+                "Because payment processors cap discounts at 30%",
+                "To pay less tax",
+                "They cannot legally discount more than 30%"
+              ],
+              "correctIndex": 0,
+              "explanation": "Realistic discounts look plausible, so checking domain history, business identity and payment protection matters even when prices look normal."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Checkout Check",
+            "icon": "shopping",
+            "colour": "sun"
+          },
+          "headline": "Checked and cleared!",
+          "summary": "You can verify unfamiliar storefronts without avoiding legitimate online shopping.",
+          "takeaway": "Take 30 seconds to check the real domain, independent reviews and buyer protection before paying.",
+          "nextTeaser": "Next: a calm, step-by-step response plan if something ever goes wrong."
+        }
+      ]
+    }
+  }
+}

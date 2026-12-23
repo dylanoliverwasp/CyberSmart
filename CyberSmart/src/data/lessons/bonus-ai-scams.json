@@ -1,0 +1,180 @@
+{
+  "id": "ai-scams",
+  "number": "Bonus",
+  "track": "bonus",
+  "estimatedMinutes": 5,
+  "availableModes": ["adults"],
+  "icon": "ai",
+  "colour": "violet",
+  "modes": {
+    "adults": {
+      "title": "AI Scams & Deepfakes",
+      "summary": "Verify fake voice clones, deepfake videos and urgent “family emergency” calls.",
+      "outcomes": [
+        "Understand how short public audio/video clips enable voice cloning",
+        "Spot signs of urgency-driven “family emergency” and fake-boss deepfakes",
+        "Use a calm hang-up-and-call-back routine (or family safe word)"
+      ],
+      "preview": "If a frantic voice sounds just like someone you love asking for money — how do you know it’s really them?",
+      "visual": "ai",
+      "badge": {
+        "name": "Reality Checker",
+        "icon": "ai",
+        "colour": "violet"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "heading": "When “hearing is believing” stops working",
+          "content": "Modern AI tools can clone a voice from just a short clip posted publicly online — and turn it into a frantic voicemail or phone call begging for urgent help. Knowing one simple habit stops voice-clone and deepfake scams cold."
+        },
+        {
+          "type": "learn",
+          "title": "The common patterns",
+          "visual": "ai",
+          "content": "AI makes scams sound smoother and more convincing, yet the classic scam script underneath hasn’t changed:",
+          "bullets": [
+            "“Family emergency” voice clone — frantic call from an unknown number demanding fast money or gift cards",
+            "Deepfake celebrity / investment videos — promising guaranteed returns on social feeds",
+            "Work impersonation — realistic audio/video “from the director” requesting urgent confidential transfers",
+            "Better-written phishing — AI removes the obvious spelling mistakes people used to rely on"
+          ],
+          "goDeeper": {
+            "title": "Go deeper: Agree a simple family safe word",
+            "content": "A shared, memorable safe word agreed in person gives loved ones an instant zero-tech check during stressful calls. If a caller pushes you to stay on the line and refuses to let you call back on their real number, treat it as a scam."
+          }
+        },
+        {
+          "type": "spot_danger",
+          "title": "Spot the Danger: Urgent Voicemail Script",
+          "instruction": "Inspect this fictional voicemail transcript from an “unknown number” and tap the warning signs.",
+          "safetyTakeaway": "Don’t judge by the voice alone — judge by the pressure, secrecy and unusual payment request. Hang up and call back independently.",
+          "artifact": {
+            "kind": "email",
+            "brandNote": "Fictional voicemail transcript",
+            "senderName": "Unknown Mobile (+44 7700 900412)",
+            "senderAddress": "Not in your contacts",
+            "subject": "Voicemail (0:24) — sounds like your nephew",
+            "hotspots": [
+              {
+                "id": "ai_num",
+                "target": "sender",
+                "text": "Not in your contacts",
+                "severity": "check",
+                "title": "Unrecognised phone number",
+                "explanation": "Clue to check: callers often claim they “lost their phone” or are using a friend’s handset to explain why the number looks wrong."
+              },
+              {
+                "id": "ai_panic",
+                "target": "body",
+                "text": "Please don’t tell Mum or Dad — I need help right now!",
+                "severity": "strong",
+                "title": "Secrecy + emotional urgency",
+                "explanation": "Strong evidence: isolating you from verifying with other family members is a classic scam lever."
+              },
+              {
+                "id": "ai_pay",
+                "target": "body",
+                "text": "Transfer £900 immediately to this friend’s account to sort it.",
+                "severity": "strong",
+                "title": "Urgent transfer to a stranger’s account",
+                "explanation": "Strong evidence: sending fast money to an unfamiliar account before independently checking is the exact goal."
+              }
+            ],
+            "safeDecoy": {
+              "text": "The voice genuinely sounds worried and familiar.",
+              "explanation": "Important reminder: modern voice cloning sounds remarkably authentic — never let voice familiarity override independent verification."
+            }
+          }
+        },
+        {
+          "type": "choice_scenario",
+          "title": "Scenario: Frantic call sounding like a relative",
+          "prompt": "A caller sounding exactly like your sister cries: “I’ve been in an accident, don’t hang up, send £500 via instant transfer right now!”",
+          "options": [
+            {
+              "id": "a",
+              "label": "Stay on the line and transfer the money because the voice sounds unmistakably like her",
+              "correct": false,
+              "feedbackTitle": "Pause — verify first!",
+              "feedback": "Emotion plus “don’t hang up” prevents you discovering in 15 seconds whether your sister is actually safe at home."
+            },
+            {
+              "id": "b",
+              "label": "Calmly say you’ll call straight back, hang up, and ring your sister’s saved contact number (or ask another relative)",
+              "correct": true,
+              "feedbackTitle": "Reality Checker!",
+              "feedback": "Hanging up and calling the known saved number breaks the scam instantly — and if it were a real emergency, your sister will welcome the callback."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Knowledge check",
+          "questions": [
+            {
+              "id": "aq1",
+              "question": "Why can’t we rely on spelling mistakes alone to spot phishing anymore?",
+              "options": [
+                "Scammers stopped using email",
+                "AI tools let scammers write polished, natural messages with few errors",
+                "Email providers automatically fix typos",
+                "Scammers only send blank emails now"
+              ],
+              "correctIndex": 1,
+              "explanation": "Focus on domain accuracy, unexpected requests and independent verification — not just grammar."
+            },
+            {
+              "id": "aq2",
+              "question": "What is the single strongest step to defeat a suspected AI voice-clone call?",
+              "options": [
+                "Ask the caller to speak louder",
+                "Hang up and call the person back on their real, saved contact number",
+                "Send half the money as a test",
+                "Stay on the line until they calm down"
+              ],
+              "correctIndex": 1,
+              "explanation": "Initiating a callback to a known trusted number immediately verifies whether the real person needs help."
+            },
+            {
+              "id": "aq3",
+              "question": "How does a pre-agreed family safe word help?",
+              "options": [
+                "It encrypts mobile phone towers",
+                "It provides a simple challenge an AI voice clone wouldn’t know",
+                "It blocks unknown numbers automatically",
+                "It replaces banking passwords"
+              ],
+              "correctIndex": 1,
+              "explanation": "A private word agreed offline quickly distinguishes a real relative from a convincing mimic."
+            },
+            {
+              "id": "aq4",
+              "question": "A video ad features a famous presenter urging you to invest in a “guaranteed” scheme via a link below. Most likely reality?",
+              "options": [
+                "A rare exclusive opportunity",
+                "Likely a deepfake endorsement scam — verify independently before trusting any claim",
+                "Guaranteed safe because it’s on video",
+                "Endorsed by your bank automatically"
+              ],
+              "correctIndex": 1,
+              "explanation": "Celebrity deepfake investment ads are widespread; verify regulated firms independently via official registers."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Reality Checker",
+            "icon": "ai",
+            "colour": "violet"
+          },
+          "headline": "Sharp reality check!",
+          "summary": "You know how to verify past smooth voices, polished wording and synthetic video.",
+          "takeaway": "Hang up, breathe, and call back on a known trusted number — or check your family safe word.",
+          "nextTeaser": "Optional bonus: explore how to be a supportive digital ally."
+        }
+      ]
+    }
+  }
+}

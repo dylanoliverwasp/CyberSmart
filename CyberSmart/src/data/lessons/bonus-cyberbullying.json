@@ -1,0 +1,285 @@
+{
+  "id": "cyberbullying",
+  "number": "Bonus",
+  "track": "bonus",
+  "estimatedMinutes": 4,
+  "availableModes": ["kids", "adults"],
+  "icon": "heart",
+  "colour": "rose",
+  "modes": {
+    "kids": {
+      "title": "Cyberbullying & Being Kind Online",
+      "summary": "Know how to handle mean messages with Block, Report and Tell.",
+      "outcomes": [
+        "Recognise unkind behaviour in group chats and games",
+        "Remember the 3 helpful moves: Block, Report, Tell a trusted adult",
+        "Know how to be a kind, supportive friend online"
+      ],
+      "preview": "Words on a screen have real feelings behind them — here’s how to stay kind and stand strong.",
+      "visual": "kindness",
+      "badge": {
+        "name": "Kindness Champion!",
+        "icon": "heart",
+        "colour": "rose"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "emoji": "💛",
+          "heading": "Real people behind every screen",
+          "content": "Messages on a screen can feel far away — until someone says something unkind and it really hurts. Remember: there’s a real person with real feelings on the other side. Let’s learn how to keep online spaces friendly and safe."
+        },
+        {
+          "type": "learn",
+          "title": "Your 3-step superpower: Block, Report, Tell",
+          "visual": "kindness",
+          "content": "If someone is mean, leaves people out on purpose or sends unkind pictures:",
+          "bullets": [
+            "Don’t fight back — arguing usually makes it worse",
+            "Save proof (like a screenshot) before blocking",
+            "BLOCK the account so they can’t keep messaging you",
+            "REPORT the message inside the app or game",
+            "TELL a trusted adult — you never have to handle it alone"
+          ],
+          "keyPoint": "Being kind counts too! Before sending, ask: “Would I say this to my friend’s face?”"
+        },
+        {
+          "type": "tap_reveal",
+          "title": "Kind or Unkind? Tap to check!",
+          "instruction": "Tap each chat message to see how it lands on the other side.",
+          "items": [
+            {
+              "id": "cb1",
+              "label": "“Unlucky round! Want to team up next match?”",
+              "verdict": "safe",
+              "badgeText": "Super kind!",
+              "reveal": "Friendly encouragement makes games way more fun for everyone!"
+            },
+            {
+              "id": "cb2",
+              "label": "Making a secret group chat just to laugh at one classmate",
+              "verdict": "weak",
+              "badgeText": "Bullying",
+              "reveal": "Leaving someone out or teasing behind their back is cyberbullying — never join in, and speak to an adult."
+            },
+            {
+              "id": "cb3",
+              "label": "Sending a funny meme someone asked you NOT to share",
+              "verdict": "weak",
+              "badgeText": "Respect matters",
+              "reveal": "If someone feels embarrassed by a picture or clip, respect them and don’t share it."
+            }
+          ]
+        },
+        {
+          "type": "choice_scenario",
+          "title": "What would you do?",
+          "prompt": "In a group chat, someone starts calling another classmate mean names and posts an embarrassing photo of them.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Send a laughing emoji so you fit in",
+              "correct": false,
+              "feedbackTitle": "That joins in with the hurt",
+              "feedback": "Even one laughing emoji can make the person feel twice as alone."
+            },
+            {
+              "id": "b",
+              "label": "Don’t join in — screenshot if needed, check if your classmate is okay and tell a trusted adult or teacher",
+              "correct": true,
+              "feedbackTitle": "Kindness Champion!",
+              "feedback": "Standing up calmly (without being mean back) makes a huge difference."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Quick Quiz",
+          "questions": [
+            {
+              "id": "q1",
+              "question": "If someone keeps sending mean messages in a game, what are the 3 best moves?",
+              "options": [
+                "Fight back, shout, share their address",
+                "Block, Report and Tell a trusted adult",
+                "Give them your password",
+                "Send mean messages back twice as fast"
+              ],
+              "correctIndex": 1,
+              "explanation": "Block stops the messages, Report alerts the game, and Tell gets real-world support on your side."
+            },
+            {
+              "id": "q2",
+              "question": "Why should you NOT reply angrily to a bully online?",
+              "options": [
+                "It usually makes the argument bigger instead of solving it",
+                "Replies break your keyboard",
+                "It gives them extra coins",
+                "Only bullies are allowed to type"
+              ],
+              "correctIndex": 0,
+              "explanation": "Not feeding the drama takes away their power — save proof, block and get help."
+            },
+            {
+              "id": "q3",
+              "question": "Before posting a comment or joke about someone, what’s a great check?",
+              "options": [
+                "“Will this get lots of likes?”",
+                "“Would I say this kindly to their face?”",
+                "“Is it after bedtime?”",
+                "“Will anyone notice who typed it?”"
+              ],
+              "correctIndex": 1,
+              "explanation": "Real kindness works the exact same way online and offline."
+            },
+            {
+              "id": "q4",
+              "question": "True or false: Taking a quick screenshot before blocking can help adults sort things out.",
+              "options": ["True", "False"],
+              "correctIndex": 0,
+              "explanation": "True! Proof helps parents, teachers and app moderators see what actually happened."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Kindness Champion!",
+            "icon": "heart",
+            "colour": "rose"
+          },
+          "headline": "Kindness Champion!",
+          "summary": "You help make games and chats safer and friendlier for everyone.",
+          "takeaway": "Remember Block, Report, Tell — and always treat people online like real humans.",
+          "nextTeaser": "You’ve earned awesome badges — explore your Badges wall anytime!"
+        }
+      ]
+    },
+    "adults": {
+      "title": "Online Harassment & Being a Digital Ally",
+      "summary": "Teen & adult variant: handle harassment safely and support others online.",
+      "outcomes": [
+        "Document, mute, block and report online abuse without escalating",
+        "Recognise non-consensual sharing and doxxing risks",
+        "Support friends or younger family members calmly if targeted"
+      ],
+      "preview": "Online abuse thrives on isolation and escalation — calm containment and reporting restore control.",
+      "visual": "kindness",
+      "badge": {
+        "name": "Digital Ally",
+        "icon": "heart",
+        "colour": "rose"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "heading": "Protecting dignity in digital spaces",
+          "content": "Online harassment — from pile-ons and impersonation to unwanted intimate or private sharing — causes real harm. Whether supporting a teen or navigating it yourself, a calm, documented approach protects both safety and wellbeing."
+        },
+        {
+          "type": "learn",
+          "title": "Contain, preserve evidence, report",
+          "visual": "kindness",
+          "content": "When faced with targeted harassment or abuse:",
+          "bullets": [
+            "Don’t feed escalation — avoid debating bad-faith accounts publicly",
+            "Preserve evidence first — capture dated screenshots, URLs and usernames before blocking",
+            "Use platform controls — lock down DMs, mute keywords, block repeat offenders and report clear violations",
+            "Escalate serious threats, stalking or illegal content to trusted local support or police (999 for immediate danger, 101 otherwise in the UK)"
+          ],
+          "goDeeper": {
+            "title": "Go deeper: Supporting someone younger",
+            "content": "Listen without blaming or threatening to immediately confiscate devices — fear of losing their phone is the main reason young people hide cyberbullying. Reassure them first, save evidence together, then report."
+          }
+        },
+        {
+          "type": "choice_scenario",
+          "title": "Scenario: Teen confides about group-chat harassment",
+          "prompt": "A younger sibling tells you classmates are mocking them in a group chat and threatening to share private screenshots.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Tell them to delete their phone immediately and never use chat apps again",
+              "correct": false,
+              "feedbackTitle": "Increases isolation",
+              "feedback": "Removing their device feels like a punishment and makes young people less likely to ask for help next time."
+            },
+            {
+              "id": "b",
+              "label": "Reassure them it isn’t their fault, capture evidence calmly, adjust privacy/blocking settings and involve school or platform reporting",
+              "correct": true,
+              "feedbackTitle": "Supportive Digital Ally",
+              "feedback": "Keeping communication open and acting practically gives them safety and confidence back."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Knowledge check",
+          "questions": [
+            {
+              "id": "aq1",
+              "question": "Why capture screenshots and usernames *before* blocking an abusive account?",
+              "options": [
+                "Blocking hides or removes messages you may need as evidence for reports",
+                "Screenshots automatically ban the account",
+                "Blocking charges a fee otherwise",
+                "It improves Wi-Fi speed"
+              ],
+              "correctIndex": 0,
+              "explanation": "Preserving evidence calmly supports platform reports, school action or police inquiries if needed."
+            },
+            {
+              "id": "aq2",
+              "question": "What’s the biggest reason teens often hide online bullying from adults?",
+              "options": [
+                "They forget their passcode",
+                "Fear of blame or having their device taken away",
+                "They don’t know what screenshots are",
+                "It only happens during holidays"
+              ],
+              "correctIndex": 1,
+              "explanation": "A calm, non-punitive response keeps trust open so issues surface early."
+            },
+            {
+              "id": "aq3",
+              "question": "If someone is targeted with pile-on comments, what action helps most as a bystander?",
+              "options": [
+                "Quote-posting the abuse to spread it further",
+                "Checking in privately with the person targeted and reporting abusive posts",
+                "Joining in with sarcasm",
+                "Sharing the target’s personal address"
+              ],
+              "correctIndex": 1,
+              "explanation": "Quiet private support plus reporting reduces harm without amplifying abusive content."
+            },
+            {
+              "id": "aq4",
+              "question": "When should you involve the police rather than relying only on app reporting?",
+              "options": [
+                "When someone disagrees about a film",
+                "When there are credible threats, stalking, blackmail or illegal content",
+                "When a friend forgets to reply",
+                "Never"
+              ],
+              "correctIndex": 1,
+              "explanation": "Serious offline safety risks, threats or illegal sharing deserve immediate official support."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Digital Ally",
+            "icon": "heart",
+            "colour": "rose"
+          },
+          "headline": "Bonus complete!",
+          "summary": "You know how to contain online harm and support others calmly.",
+          "takeaway": "Listen first, preserve evidence before blocking, and report serious harm through proper channels.",
+          "nextTeaser": "Explore your Progress & Achievements summary to review everything you’ve completed."
+        }
+      ]
+    }
+  }
+}

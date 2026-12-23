@@ -1,0 +1,174 @@
+{
+  "id": "public-wifi",
+  "number": "Bonus",
+  "track": "bonus",
+  "estimatedMinutes": 4,
+  "availableModes": ["adults"],
+  "icon": "wifi",
+  "colour": "cyan",
+  "modes": {
+    "adults": {
+      "title": "Public Wi-Fi & Safe Networks",
+      "summary": "Know the real risks of open café/hotel hotspots and what to avoid doing on them.",
+      "outcomes": [
+        "Recognise spoofed “evil twin” hotspot names in public venues",
+        "Know which tasks are fine on public Wi-Fi vs better on mobile data",
+        "Turn off auto-join and check HTTPS before signing in anywhere"
+      ],
+      "preview": "Is “Free_Airport_WiFi_5G” really run by the airport — or someone sitting two tables away?",
+      "visual": "wifi",
+      "badge": {
+        "name": "Network Wise",
+        "icon": "wifi",
+        "colour": "cyan"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "heading": "Convenience without a password",
+          "content": "Open Wi-Fi in cafés, trains and airports is handy — and mostly safe for casual browsing over HTTPS. The real traps are lookalike “evil twin” networks, sneaky fake login portals and leaving sensitive banking or work tasks on shared open networks."
+        },
+        {
+          "type": "learn",
+          "title": "Practical rules for public Wi-Fi",
+          "visual": "wifi",
+          "content": "You don’t need to panic at every café hotspot — just apply simple common sense:",
+          "bullets": [
+            "Confirm the exact network name with staff before connecting (watch for duplicates like “Cafe_Free_WiFi_1”)",
+            "Prefer your mobile data / personal hotspot for banking, tax portals or sensitive work",
+            "Disable “Auto-join open networks” and “Forget” public hotspots when you leave",
+            "Be cautious of captive portals asking for social-media logins or surprise software installs"
+          ],
+          "goDeeper": {
+            "title": "Go deeper: Shoulder-surfing is still low-tech and common",
+            "content": "On trains and in coffee shops, someone glancing at your screen or PIN entry is often a bigger practical risk than network interception. Tilt your screen slightly, avoid entering passwords loudly or openly, and lock your device whenever you step away."
+          }
+        },
+        {
+          "type": "spot_danger",
+          "title": "Spot the Danger: Café Hotspot List",
+          "instruction": "Tap the suspicious entries on this public Wi-Fi selection screen.",
+          "safetyTakeaway": "When in doubt, ask staff for the official Wi-Fi name — or switch to your own mobile data for anything sensitive.",
+          "artifact": {
+            "kind": "links",
+            "brandNote": "Fictional café example (Bean & Leaf)",
+            "senderName": "Nearby Wi-Fi Networks",
+            "subject": "Select a network to join",
+            "hotspots": [
+              {
+                "id": "wf_twin",
+                "target": "link",
+                "text": "Bean&Leaf_FREE_5G_FAST (Open — no password)",
+                "severity": "strong",
+                "title": "Possible lookalike (“evil twin”) hotspot",
+                "explanation": "Strong evidence to verify: attackers frequently set up open networks with extra words like “FREE_FAST” next to a real venue."
+              },
+              {
+                "id": "wf_portal",
+                "target": "link",
+                "text": "Portal pop-up: “Install CafeCert.exe to unlock free Wi-Fi”",
+                "severity": "strong",
+                "title": "Malicious download disguised as Wi-Fi login",
+                "explanation": "Strong evidence: genuine guest Wi-Fi never asks you to download or install software/certificates to browse."
+              }
+            ],
+            "safeItems": [
+              {
+                "id": "wf_official",
+                "text": "BeanAndLeaf-Guest (Ask counter for today’s password)",
+                "explanation": "Matches the venue’s official sign — still use HTTPS and prefer mobile data for banking."
+              }
+            ]
+          }
+        },
+        {
+          "type": "choice_scenario",
+          "title": "Scenario: Quick bank transfer while travelling",
+          "prompt": "You’re at a busy airport waiting area on free public Wi-Fi and need to transfer £450 to pay a bill urgently.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Stay on the open airport Wi-Fi and enter your banking credentials as usual",
+              "correct": false,
+              "feedbackTitle": "Unnecessary risk",
+              "feedback": "Using an unverified open hotspot for high-value banking exposes you unnecessarily when a safer option is right in your pocket."
+            },
+            {
+              "id": "b",
+              "label": "Switch to your phone’s own mobile data (4G/5G), shield your screen and use your official banking app",
+              "correct": true,
+              "feedbackTitle": "Network Wise!",
+              "feedback": "Mobile data bypasses shared public Wi-Fi entirely, and angling your screen stops shoulder-surfers too."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Knowledge check",
+          "questions": [
+            {
+              "id": "aq1",
+              "question": "What is an “evil twin” Wi-Fi network?",
+              "options": [
+                "Two routers owned by your home broadband provider",
+                "A rogue hotspot named to mimic a legitimate venue’s Wi-Fi",
+                "A normal 5G mobile connection",
+                "A slow hotel connection"
+              ],
+              "correctIndex": 1,
+              "explanation": "Confirming the exact network name with venue staff helps you avoid joining lookalike traps."
+            },
+            {
+              "id": "aq2",
+              "question": "When you need to check online banking in a café, which connection is simplest and safest?",
+              "options": [
+                "An open hotspot named FREE_WIFI",
+                "Your own mobile data (4G/5G)",
+                "Any network offering a free software download",
+                "A stranger’s phone hotspot"
+              ],
+              "correctIndex": 1,
+              "explanation": "Your own cellular data avoids shared public Wi-Fi risks completely."
+            },
+            {
+              "id": "aq3",
+              "question": "Why turn off “Auto-join” for open public Wi-Fi networks?",
+              "options": [
+                "So your phone doesn’t silently reconnect to spoofed networks with the same name",
+                "To increase screen resolution",
+                "To double your mobile plan",
+                "So Bluetooth headphones work"
+              ],
+              "correctIndex": 0,
+              "explanation": "Disabling auto-join puts you in control of every hotspot you connect to."
+            },
+            {
+              "id": "aq4",
+              "question": "If a public Wi-Fi portal asks you to download and install an app or certificate just to get online, what should you do?",
+              "options": [
+                "Install it quickly",
+                "Disconnect immediately — legitimate guest Wi-Fi does not require installers",
+                "Enter your email password to skip it",
+                "Share the file with a friend"
+              ],
+              "correctIndex": 1,
+              "explanation": "Captive portals may ask you to tick terms, never to run executable downloads."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Network Wise",
+            "icon": "wifi",
+            "colour": "cyan"
+          },
+          "headline": "Bonus complete!",
+          "summary": "You can navigate cafés, trains and airports smartly without paranoia.",
+          "takeaway": "Confirm public hotspot names, disable auto-join, and switch to mobile data for banking or sensitive work.",
+          "nextTeaser": "Ready for the next bonus? Explore AI Scams & Deepfakes."
+        }
+      ]
+    }
+  }
+}

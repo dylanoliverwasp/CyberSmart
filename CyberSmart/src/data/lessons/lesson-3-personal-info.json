@@ -1,0 +1,354 @@
+{
+  "id": "personal-info",
+  "number": "3",
+  "track": "core",
+  "estimatedMinutes": 5,
+  "availableModes": ["kids", "adults"],
+  "icon": "footprint",
+  "colour": "mint",
+  "modes": {
+    "kids": {
+      "title": "Your Personal Info & Digital Footprint",
+      "summary": "Know what to keep private and why what you post can stick around.",
+      "outcomes": [
+        "Decide what is safe to share and what should stay private",
+        "Understand why deleted posts can still live on online",
+        "Know how to handle an online stranger who crosses the line"
+      ],
+      "preview": "Would you tell a stranger on the street your school name and home address?",
+      "visual": "footprint",
+      "badge": {
+        "name": "Footprint Protector!",
+        "icon": "footprint",
+        "colour": "mint"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "emoji": "👀",
+          "heading": "Think of the real world",
+          "content": "Would you tell a stranger on the street your full name, your school and where you live? Of course not! Online, friendly-looking strangers ask for exactly that — sometimes without you noticing. Let’s keep your info safe."
+        },
+        {
+          "type": "learn",
+          "title": "What counts as personal info?",
+          "visual": "privacy",
+          "content": "Personal info is anything that helps someone find you in real life or pretend to be you: your full name, address, school, phone number, birthday, photos of you, your location or your family’s details.",
+          "keyPoint": "Golden rule: online, everyone is a stranger until proven otherwise — no matter how friendly their profile looks."
+        },
+        {
+          "type": "learn",
+          "title": "The forever footprint",
+          "visual": "footprint",
+          "content": "Everything you post — comments, photos, videos — leaves a trail called your digital footprint. Even after you hit delete, screenshots and copies can live on FOREVER. Before posting, ask yourself: “Would I be okay with EVERYONE seeing this?”"
+        },
+        {
+          "type": "tap_reveal",
+          "title": "Keep It or Zip It?",
+          "instruction": "A new online “friend” asks these questions. Tap each one to check whether it’s safe to share or better to zip it!",
+          "items": [
+            {
+              "id": "ki1",
+              "label": "“What’s your favourite game?”",
+              "verdict": "safe",
+              "badgeText": "Safe to share",
+              "reveal": "Harmless fun! Talking about favourite games or foods doesn’t tell anyone who or where you are."
+            },
+            {
+              "id": "ki2",
+              "label": "“Which school do you go to?”",
+              "verdict": "weak",
+              "badgeText": "Zip it!",
+              "reveal": "Location clue — zip it! Even your school uniform or badge in a photo can give this away."
+            },
+            {
+              "id": "ki3",
+              "label": "“Send a photo of yourself!”",
+              "verdict": "weak",
+              "badgeText": "Zip it!",
+              "reveal": "Never send photos of yourself to strangers you’ve only met online."
+            },
+            {
+              "id": "ki4",
+              "label": "“What’s your mum’s phone number?”",
+              "verdict": "weak",
+              "badgeText": "Zip it!",
+              "reveal": "Family details and phone numbers always stay private."
+            }
+          ]
+        },
+        {
+          "type": "choice_scenario",
+          "title": "What would you do?",
+          "prompt": "Your new online friend (same favourite game, super funny!) says: “Let’s meet at the shopping centre this Saturday! Come alone, it’ll be a surprise.”",
+          "options": [
+            {
+              "id": "a",
+              "label": "Go — they seem really nice",
+              "correct": false,
+              "feedbackTitle": "STOP — that’s a major danger sign",
+              "feedback": "Real friends don’t ask kids to meet secretly or alone. Never meet someone from online without a trusted adult."
+            },
+            {
+              "id": "b",
+              "label": "Say no, but keep chatting with them",
+              "correct": false,
+              "feedbackTitle": "Still risky",
+              "feedback": "This person has already shown they want you to keep secrets and meet alone. It’s best to stop chatting."
+            },
+            {
+              "id": "c",
+              "label": "Stop replying, keep the messages and tell a trusted adult right away",
+              "correct": true,
+              "feedbackTitle": "Exactly right!",
+              "feedback": "You made the smartest, safest choice — keeping the evidence helps adults protect you and other kids too."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Quick Quiz",
+          "questions": [
+            {
+              "id": "q1",
+              "question": "Which of these is safe to share with an online friend?",
+              "options": [
+                "Your home address",
+                "Your favourite game or food",
+                "Your school’s name",
+                "Your phone number"
+              ],
+              "correctIndex": 1,
+              "explanation": "Fun general interests don’t help strangers locate or identify you in real life."
+            },
+            {
+              "id": "q2",
+              "question": "True or false: If you delete a photo or post, it’s guaranteed to be gone forever.",
+              "options": ["True", "False"],
+              "correctIndex": 1,
+              "explanation": "False — screenshots, saves and shares can stay online long after the original is deleted."
+            },
+            {
+              "id": "q3",
+              "question": "An online friend pushes you to send a photo of yourself. What should you do?",
+              "options": [
+                "Send just one blurry photo",
+                "Say no — and tell a trusted adult if they keep asking",
+                "Ask for their school name first",
+                "Post it publicly instead"
+              ],
+              "correctIndex": 1,
+              "explanation": "Real friends respect “no”. If anyone pushes you for photos or secrets, tell a trusted adult right away."
+            },
+            {
+              "id": "q4",
+              "question": "What’s the golden rule about people you only know online?",
+              "options": [
+                "Trust them if they have a cool profile picture",
+                "They’re strangers until proven otherwise — real-world safety rules apply",
+                "Tell them secrets because they live far away",
+                "Meet them if you’ve chatted for a week"
+              ],
+              "correctIndex": 1,
+              "explanation": "Anyone can make a friendly profile online, so real-world safety rules always apply."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Footprint Protector!",
+            "icon": "footprint",
+            "colour": "mint"
+          },
+          "headline": "Info protected!",
+          "summary": "Your personal info stays yours — and you think before you post.",
+          "takeaway": "Before sharing anything, ask: “Does this stay private, or would I be happy with everyone seeing it?”",
+          "nextTeaser": "Next up: spotting fake websites and shopping safely online!"
+        }
+      ]
+    },
+    "adults": {
+      "title": "Personal Data & Your Digital Footprint",
+      "summary": "Stop piecing together your own identity-theft kit through oversharing.",
+      "outcomes": [
+        "Recognise how small “harmless” details combine into usable profiles",
+        "Spot data-harvesting quizzes and unnecessary personal-data requests",
+        "Apply simple digital-hygiene steps to shrink your public exposure"
+      ],
+      "preview": "Data is currency — individually tiny facts become valuable when stitched together.",
+      "visual": "footprint",
+      "badge": {
+        "name": "Data Guardian",
+        "icon": "footprint",
+        "colour": "mint"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "heading": "Small clues build a full picture",
+          "content": "Individually, your birthday or hometown feels harmless. Aggregated across profiles, small details assemble a complete identity profile — enough to guess security questions, impersonate you or tailor a convincing workplace scam. Data is currency; stop giving it away for free."
+        },
+        {
+          "type": "learn",
+          "title": "What attackers actually collect",
+          "visual": "privacy",
+          "content": "Beyond direct identifiers (date of birth, address, National Insurance number, passport scans), attackers stitch together casual clues: mother’s maiden name, first pet, childhood street, real-time holiday check-ins, and your exact role and employer.",
+          "goDeeper": {
+            "title": "Go deeper: Practical footprint hygiene",
+            "content": "Once a year, audit and delete forgotten accounts, tighten post visibility to known contacts, turn off precise location tagging on photos, and consider posting holiday pictures only after you return home."
+          }
+        },
+        {
+          "type": "learn",
+          "title": "The permanent footprint",
+          "visual": "footprint",
+          "content": "Deleted doesn’t always mean erased: web archives, screenshots, data brokers and old breaches keep snapshots circulating. Treat public posts as potentially permanent, and share only what’s genuinely required when a form asks for extra details."
+        },
+        {
+          "type": "spot_danger",
+          "title": "Spot the Danger: “Harmless” Personality Quiz",
+          "instruction": "Tap the suspicious questions inside this viral social-media quiz post.",
+          "safetyTakeaway": "If a free quiz or giveaway asks for facts that look like security questions, skip it.",
+          "artifact": {
+            "kind": "social",
+            "brandNote": "Fictional social post example",
+            "senderName": "FunQuiz Daily",
+            "subject": "Which 90s Film Character Are You? 🎬",
+            "hotspots": [
+              {
+                "id": "sq_dob",
+                "target": "field",
+                "text": "Step 1: Enter your full name & exact date of birth",
+                "severity": "strong",
+                "title": "Identity-building basics",
+                "explanation": "Strong evidence: a character quiz never needs your full name and exact DOB — those are core identity-verification fields."
+              },
+              {
+                "id": "sq_pet",
+                "target": "field",
+                "text": "Step 2: Name of your first pet",
+                "severity": "strong",
+                "title": "Classic security question",
+                "explanation": "Strong evidence: one of the most widely used account-recovery questions online."
+              },
+              {
+                "id": "sq_street",
+                "target": "field",
+                "text": "Step 3: The street you grew up on",
+                "severity": "strong",
+                "title": "Classic security question",
+                "explanation": "Strong evidence: combining this with DOB and pet name harvests answers scammers can resell or misuse."
+              }
+            ],
+            "safeDecoy": {
+              "text": "Step 4: Pick your favourite weekend snack",
+              "explanation": "Totally harmless! Fun questions like snacks or colours don’t reveal identity or recovery data."
+            }
+          }
+        },
+        {
+          "type": "choice_scenario",
+          "title": "Scenario: Off-platform marketplace discount",
+          "prompt": "A friendly online marketplace seller messages you: “I’ll knock 20% off if you pay by direct bank transfer — just send your home address and date of birth for the courier form.”",
+          "options": [
+            {
+              "id": "a",
+              "label": "Great deal — pay by bank transfer and send both details",
+              "correct": false,
+              "feedbackTitle": "Unprotected payment + oversharing",
+              "feedback": "Direct bank transfers drop buyer protection completely, and sharing your address plus DOB builds an identity-theft starter kit."
+            },
+            {
+              "id": "b",
+              "label": "Share your address without your date of birth, and still transfer directly",
+              "correct": false,
+              "feedbackTitle": "Partially safer, still exposed",
+              "feedback": "Withholding your DOB helps, but off-platform payments leave you with zero recourse if the item never arrives."
+            },
+            {
+              "id": "c",
+              "label": "Decline — pay only through the platform’s protected checkout and share only required details",
+              "correct": true,
+              "feedbackTitle": "Correct",
+              "feedback": "You preserved buyer protection and kept unnecessary personal data out of private messages."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Knowledge check",
+          "questions": [
+            {
+              "id": "aq1",
+              "question": "Why are viral “which character are you?” or “comment your street name” posts risky?",
+              "options": [
+                "They slow down your phone battery",
+                "They often harvest classic security-question answers and personal data",
+                "They automatically turn off 2FA",
+                "They violate copyright laws"
+              ],
+              "correctIndex": 1,
+              "explanation": "Free novelty prompts frequently gather DOB, maiden names, pets and childhood streets used in password resets and profiling."
+            },
+            {
+              "id": "aq2",
+              "question": "Which combination of details is most useful for identity theft?",
+              "options": [
+                "Favourite film, tea preference and shoe size",
+                "Full name, date of birth and home address (especially alongside NI/bank info)",
+                "First name and favourite football team",
+                "City you visited five years ago"
+              ],
+              "correctIndex": 1,
+              "explanation": "Core identity fields allow fraudsters to open accounts or impersonate you convincingly."
+            },
+            {
+              "id": "aq3",
+              "question": "Why avoid posting live holiday photos publicly in real time?",
+              "options": [
+                "It ruins your camera storage",
+                "It broadcasts your exact location and announces an empty home",
+                "It stops banking apps working abroad",
+                "It expires your passport faster"
+              ],
+              "correctIndex": 1,
+              "explanation": "Posting holiday highlights after you return home lets you share memories without flagging an empty property."
+            },
+            {
+              "id": "aq4",
+              "question": "What’s the best response when a service asks for personal info that feels unnecessary?",
+              "options": [
+                "Fill it in anyway to save time",
+                "Decline or ask why it’s needed — legitimate services explain clearly",
+                "Post about it publicly with your account number",
+                "Email them a photo of your ID"
+              ],
+              "correctIndex": 1,
+              "explanation": "Minimising data shared limits your exposure if a company later suffers a breach."
+            },
+            {
+              "id": "aq5",
+              "question": "True or false: Deleting a social media account removes every trace of your data from the internet.",
+              "options": ["True", "False"],
+              "correctIndex": 1,
+              "explanation": "False. Copies, screenshots, archives and older data breaches may continue to exist."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Data Guardian",
+            "icon": "footprint",
+            "colour": "mint"
+          },
+          "headline": "Batch 1 complete!",
+          "summary": "You control your personal information instead of handing it away.",
+          "takeaway": "Share the minimum required — and pause whenever a “fun” quiz looks like account-recovery questions.",
+          "nextTeaser": "Next: spotting fake websites and keeping online shopping safe."
+        }
+      ]
+    }
+  }
+}

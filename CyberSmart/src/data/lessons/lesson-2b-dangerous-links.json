@@ -1,0 +1,376 @@
+{
+  "id": "phishing-part-2",
+  "number": "2B",
+  "track": "core",
+  "estimatedMinutes": 5,
+  "availableModes": ["kids", "adults"],
+  "icon": "link",
+  "colour": "sky",
+  "modes": {
+    "kids": {
+      "title": "Dangerous Links & Mind Games",
+      "summary": "Look before you click and spot the sneaky feelings tricksters use.",
+      "outcomes": [
+        "Spot weird spellings, strange endings and hidden short links",
+        "Name the sneaky feelings tricksters use to rush you",
+        "Choose safe actions when strangers send game-chat links"
+      ],
+      "preview": "A link is like a closed door — always check through the peephole before opening it!",
+      "visual": "link",
+      "badge": {
+        "name": "Link Legend!",
+        "icon": "link",
+        "colour": "sky"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "emoji": "🚪",
+          "heading": "Look through the peephole first",
+          "content": "Before you open your front door, you look through the peephole, right? Links need the exact same trick — because you can’t always see what’s hiding behind them. Today you’ll learn to look before you click."
+        },
+        {
+          "type": "learn",
+          "title": "What dodgy links look like",
+          "visual": "link",
+          "content": "Real websites have clean, correctly spelled addresses. Dodgy links often give themselves away if you slow down and read them carefully:",
+          "bullets": [
+            "Weird spelling: goggle.com or faceboook-login.net",
+            "Strange endings you don’t recognise: .xyz, .top, .click",
+            "Short mystery links that hide where they go: bit.ly/3xK92",
+            "Wild promises: free stuff, prizes or “you’re a winner!”"
+          ],
+          "keyPoint": "If an unexpected link arrives, STOP and ask a trusted adult first."
+        },
+        {
+          "type": "learn",
+          "title": "The mind games behind them",
+          "visual": "shield",
+          "content": "Tricksters don’t just use sneaky links — they use sneaky FEELINGS to make you forget the rules:",
+          "bullets": [
+            "Trust — pretending to be a friend or favourite game",
+            "Rush — “NOW or it’s gone!”",
+            "Temptation — “FREE coins! Secret skin!”",
+            "Fear — “Your account is in danger!”"
+          ],
+          "keyPoint": "If a message suddenly pushes your feelings, that’s your cue to pause and check."
+        },
+        {
+          "type": "spot_danger",
+          "title": "Spot the Danger: Game Chat Links",
+          "instruction": "Three links just arrived in your game chat. Tap the ones that look suspicious!",
+          "safetyTakeaway": "Short mystery links and “FREE prize” web addresses are traps. Only trust the real official site.",
+          "artifact": {
+            "kind": "links",
+            "brandNote": "Fictional game chat example",
+            "senderName": "ProGamer_992 (unknown player)",
+            "subject": "Game Lobby Chat",
+            "hotspots": [
+              {
+                "id": "lk_fake1",
+                "target": "link",
+                "text": "free-brickcoins-now.top",
+                "severity": "strong",
+                "title": "FREE bait + strange ending",
+                "explanation": "Trap! It promises FREE coins and uses a strange .top ending instead of the real game website."
+              },
+              {
+                "id": "lk_short",
+                "target": "link",
+                "text": "bit.ly/3Xk9Pq",
+                "severity": "strong",
+                "title": "Hidden mystery link",
+                "explanation": "Shortened links hide where they really send you. Never click mystery links from strangers!"
+              }
+            ],
+            "safeItems": [
+              {
+                "id": "lk_real",
+                "text": "brickworld.com/events",
+                "explanation": "Looks right — that’s the clean, official address (though you can still open the app yourself to be extra safe)."
+              }
+            ]
+          }
+        },
+        {
+          "type": "choice_scenario",
+          "title": "What would you do?",
+          "prompt": "A player you just met in a lobby says: “Click this link and get 50,000 coins!” You really want those coins.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Click it — what’s the worst that could happen?",
+              "correct": false,
+              "feedbackTitle": "Big risk!",
+              "feedback": "It could steal your account or put nasties on your device. “Free” from strangers almost always has a hook."
+            },
+            {
+              "id": "b",
+              "label": "Ask the stranger to prove it’s real first",
+              "correct": false,
+              "feedbackTitle": "Still risky",
+              "feedback": "A real trickster will just say “yes, promise!” or send a fake screenshot."
+            },
+            {
+              "id": "c",
+              "label": "Don’t click, tell a trusted adult and report the player",
+              "correct": true,
+              "feedbackTitle": "Awesome move!",
+              "feedback": "You protected yourself AND helped keep other players safe too."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Quick Quiz",
+          "questions": [
+            {
+              "id": "q1",
+              "question": "Which link looks safest?",
+              "options": [
+                "free-coins-win.xyz",
+                "bit.ly/secret99",
+                "brickworld.com/events (the official, correctly spelled site)",
+                "br1ckworld-login.top"
+              ],
+              "correctIndex": 2,
+              "explanation": "Always look for the official, correctly spelled web address."
+            },
+            {
+              "id": "q2",
+              "question": "Why are “free prize” links dangerous?",
+              "options": [
+                "They make your screen turn blue",
+                "They tempt you into traps — the prize is the bait",
+                "They delete your games automatically",
+                "They only work on Sundays"
+              ],
+              "correctIndex": 1,
+              "explanation": "Tricksters dangle big exciting prizes to make you click without checking."
+            },
+            {
+              "id": "q3",
+              "question": "Which feelings do tricksters try to stir up so you click fast?",
+              "options": [
+                "Calmness and patience",
+                "Rush/urgency, fear and excitement about free stuff",
+                "Sleepiness",
+                "Boredom"
+              ],
+              "correctIndex": 1,
+              "explanation": "Urgency, fear, excitement and fake trust are classic mind games designed to rush your brain."
+            },
+            {
+              "id": "q4",
+              "question": "What’s the safest thing to do with an unexpected link?",
+              "options": [
+                "Click it fast to check",
+                "Forward it to a friend",
+                "Don’t click — check with a trusted adult or open the real app yourself",
+                "Save it as your password"
+              ],
+              "correctIndex": 2,
+              "explanation": "Stopping and checking first beats clicking every single time."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Link Legend!",
+            "icon": "link",
+            "colour": "sky"
+          },
+          "headline": "You’re a Link Legend!",
+          "summary": "You know how to look before you click and spot sneaky mind games.",
+          "takeaway": "If a link makes you feel rushed, scared or super excited — pause and check first.",
+          "nextTeaser": "Next up: protecting your personal info and digital footprint!"
+        }
+      ]
+    },
+    "adults": {
+      "title": "Dangerous Links & Social Engineering",
+      "summary": "Read URLs accurately and recognise the psychology behind why smart people click.",
+      "outcomes": [
+        "Identify the true destination domain inside complex or lookalike URLs",
+        "Recognise QR code and URL-shortener risks",
+        "Name the five core social engineering levers used in everyday scams"
+      ],
+      "preview": "Modern scam links don’t look like obvious spam — they’re built to survive a quick glance.",
+      "visual": "link",
+      "badge": {
+        "name": "Untrickable",
+        "icon": "link",
+        "colour": "violet"
+      },
+      "blocks": [
+        {
+          "type": "hook",
+          "heading": "Built to survive a glance",
+          "content": "Links are the delivery mechanism of nearly every online scam — yet modern ones rarely look obvious. Lookalike domains, homoglyphs, QR stickers and shortened URLs are designed to slip past a busy glance. Learn to read a URL properly, and most attacks fizzle out."
+        },
+        {
+          "type": "learn",
+          "title": "Reading URLs like attackers hope you won’t",
+          "visual": "link",
+          "content": "The part that decides where you actually land is the root domain — the section immediately before the first single slash (or the end of the address). In https://login.shopzone.co.uk.verify-account.top/signin, the true domain is verify-account.top, NOT shopzone.co.uk.",
+          "bullets": [
+            "Lookalikes & homoglyphs: swapping l for capital I or adding extra letters",
+            "Hyphens & extra words: quickpay-support.net or streambox.account-verify.com",
+            "Shorteners (bit.ly) and QR codes hide the destination entirely until verified"
+          ],
+          "goDeeper": {
+            "title": "Go deeper: The padlock myth",
+            "content": "A browser padlock (HTTPS) only means traffic between you and the site is encrypted. Scam sites easily obtain free certificates and display padlocks too. Encryption is not the same as trustworthiness."
+          }
+        },
+        {
+          "type": "learn",
+          "title": "The psychology: why smart people click",
+          "visual": "shield",
+          "content": "Social engineering bypasses logic by leaning on human instincts:",
+          "bullets": [
+            "Urgency / scarcity — “24 hours left”, “only 2 remaining”",
+            "Authority — impersonating bosses, banks or IT departments",
+            "Fear — “unusual sign-in”, “account restricted”",
+            "Trust / familiarity — spoofed colleagues, family or known brands",
+            "Greed / curiosity — refunds, prizes, “is this you in this photo?”"
+          ]
+        },
+        {
+          "type": "spot_danger",
+          "title": "Spot the Danger: Click or skip?",
+          "instruction": "Inspect these links and physical QR prompts. Tap the risky ones to see why.",
+          "safetyTakeaway": "Don’t trust a URL just because a familiar brand name appears somewhere in it. Read right-to-left before the first slash.",
+          "artifact": {
+            "kind": "links",
+            "brandNote": "Fictional brand examples (QuickPay)",
+            "senderName": "Mixed incoming prompts",
+            "subject": "URL & QR Safety Check",
+            "hotspots": [
+              {
+                "id": "al_sub",
+                "target": "link",
+                "text": "https://quickpay-secure.verify-account.top/signin",
+                "severity": "strong",
+                "title": "Subdomain bait",
+                "explanation": "Strong evidence: “quickpay-secure” is only a subdomain. The real domain controlling the page is verify-account.top."
+              },
+              {
+                "id": "al_qr",
+                "target": "qr",
+                "text": "QR sticker slapped over a parking meter sign saying “Pay here”",
+                "severity": "strong",
+                "title": "Tampered QR code (“quishing”)",
+                "explanation": "Strong evidence: scammers stick fake QR codes over genuine signage because you can’t inspect the destination with your eyes. Use the official app or machine directly."
+              }
+            ],
+            "safeItems": [
+              {
+                "id": "al_real",
+                "text": "https://www.quickpay.co.uk/signin",
+                "explanation": "Legitimate root domain structure — though best practice is still to type it yourself or use your own bookmark rather than clicking from a message."
+              }
+            ]
+          }
+        },
+        {
+          "type": "choice_scenario",
+          "title": "Scenario: Unsolicited dream job offer",
+          "prompt": "A “recruiter” on a professional network messages you about a remote role paying double your salary. The application link asks for your National Insurance number and passport scan “for initial vetting”.",
+          "options": [
+            {
+              "id": "a",
+              "label": "Apply quickly — opportunities like this are rare",
+              "correct": false,
+              "feedbackTitle": "Classic pretexting scam",
+              "feedback": "High pay + unsolicited approach + early request for sensitive ID documents is a textbook identity-theft trap."
+            },
+            {
+              "id": "b",
+              "label": "Ignore the message",
+              "correct": true,
+              "feedbackTitle": "Safe option",
+              "feedback": "Ignoring unsolicited high-pressure offers keeps your identity documents out of strangers’ hands."
+            },
+            {
+              "id": "c",
+              "label": "Research the company independently, check the recruiter’s history and apply only via the official careers page",
+              "correct": true,
+              "feedbackTitle": "Best practice",
+              "feedback": "Verify through channels you control — never through the link sent to you. Legitimate employers won’t demand ID scans before an interview."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Knowledge check",
+          "questions": [
+            {
+              "id": "aq1",
+              "question": "In https://login.shopzone.co.uk.evil-site.com/verify, what is the real domain?",
+              "options": [
+                "shopzone.co.uk",
+                "login.shopzone.co.uk",
+                "evil-site.com",
+                "/verify"
+              ],
+              "correctIndex": 2,
+              "explanation": "Look right before the first single slash. Everything to the left of evil-site.com is just a subdomain set by the attacker."
+            },
+            {
+              "id": "aq2",
+              "question": "Why should you treat unexpected QR codes with the same caution as shortened links?",
+              "options": [
+                "QR codes always install viruses immediately",
+                "You cannot visually see the destination URL before scanning",
+                "QR codes only work on public Wi-Fi",
+                "They always bypass your phone’s lock screen"
+              ],
+              "correctIndex": 1,
+              "explanation": "Hidden destinations prevent quick visual checks. Inspect the preview URL before opening, or visit the official app directly."
+            },
+            {
+              "id": "aq3",
+              "question": "Which psychological lever is “Your account will be suspended in 2 hours” using?",
+              "options": ["Reciprocity", "Urgency and fear", "Nostalgia", "Politeness"],
+              "correctIndex": 1,
+              "explanation": "Pairing a tight deadline with threatened loss pressures smart people into skipping verification."
+            },
+            {
+              "id": "aq4",
+              "question": "What is the best habit when an email or text links directly to a login page?",
+              "options": [
+                "Click it only if the sender’s logo looks sharp",
+                "Don’t use the link — navigate to the site via your own bookmark or app",
+                "Reply to ask if it’s safe",
+                "Turn off your Wi-Fi while clicking"
+              ],
+              "correctIndex": 1,
+              "explanation": "Going directly through a channel you already trust eliminates fake login pages completely."
+            },
+            {
+              "id": "aq5",
+              "question": "True or false: A padlock icon next to a URL guarantees the website is trustworthy.",
+              "options": ["True", "False"],
+              "correctIndex": 1,
+              "explanation": "False. A padlock only confirms the connection is encrypted (HTTPS); plenty of phishing sites have padlocks too."
+            }
+          ]
+        },
+        {
+          "type": "reward",
+          "badge": {
+            "name": "Untrickable",
+            "icon": "link",
+            "colour": "violet"
+          },
+          "headline": "Well spotted!",
+          "summary": "You can read complex URLs accurately and spot social engineering levers.",
+          "takeaway": "Always check the real domain immediately before the first single slash — and ignore links to login pages.",
+          "nextTeaser": "Next: protecting your personal data and understanding your digital footprint."
+        }
+      ]
+    }
+  }
+}
