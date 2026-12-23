@@ -1,18 +1,6 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import {
-  isCloudSyncConfigured,
-  generateSyncCode,
-  formatSyncCode,
-  isValidSyncCode,
-  pushCloudState,
-  pullCloudState,
-  deleteCloudState,
-  extractSyncPayload,
-  mergeAppStates,
-} from '../utils/sync.js';
+import { useState, useEffect, useCallback } from 'react';
 
 const STORAGE_KEY = 'cybersmart_mvp_state_v1';
-const SYNC_META_KEY = 'cybersmart_sync_meta_v1';
 
 function createEmptyModeProgress() {
   return {
@@ -92,21 +80,6 @@ function loadState() {
   }
 }
 
-function loadSyncMeta() {
-  if (typeof window === 'undefined') return { code: null, lastSyncedAt: null };
-  try {
-    const raw = window.localStorage.getItem(SYNC_META_KEY);
-    if (!raw) return { code: null, lastSyncedAt: null };
-    const parsed = JSON.parse(raw);
-    return {
-      code: parsed.code && isValidSyncCode(parsed.code) ? formatSyncCode(parsed.code) : null,
-      lastSyncedAt: parsed.lastSyncedAt || null,
-    };
-  } catch {
-    return { code: null, lastSyncedAt: null };
-  }
-}
-
 function todayKey() {
   const now = new Date();
   const y = now.getFullYear();
@@ -136,18 +109,6 @@ function updateStreak(prevStreak) {
 
 export function useAppState() {
   const [state, setState] = useState(() => loadState());
-  const [syncMeta, setSyncMeta] = useState(() => loadSyncMeta());
-  const [syncStatus, setSyncStatus] = useState('idle'); // 'idle' | 'syncing' | 'synced' | 'error'
-  const [syncError, setSyncError] = useState(null);
-
-  const cloudConfigured = isCloudSyncConfigured();
-  const latestStateRef = useRef(state);
-  const skipNextPushRef = useRef(false);
-  const pushTimerRef = useRef(null);
-
-  useEffect(() => {
-    latestStateRef.current = state;
-  }, [state]);
 
   // Persist app state to localStorage
   useEffect(() => {
@@ -158,19 +119,6 @@ export function useAppState() {
     }
   }, [state]);
 
-  // Persist sync metadata to localStorage
-  useEffect(() => {
-    try {
-      if (syncMeta.code) {
-        window.localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta));
-      } else {
-        window.localStorage.removeItem(SYNC_META_KEY);
-      }
-    } catch {
-      // Ignore storage errors
-    }
-  }, [syncMeta]);
-
   // Apply accessibility classes to <html>
   useEffect(() => {
     const html = document.documentElement;
@@ -178,198 +126,6 @@ export function useAppState() {
     html.classList.toggle('text-large', Boolean(state.preferences.largerText));
     html.classList.toggle('high-contrast', Boolean(state.preferences.highContrast));
   }, [state.preferences]);
-
-  // Push helper (safe, debounced from effect)
-  const performPush = useCallback(
-    async (code, stateToPush) => {
-      if (!cloudConfigured || !code) return;
-      setSyncStatus('syncing');
-      setSyncError(null);
-      try {
-        const { updatedAt } = await pushCloudState(code, extractSyncPayload(stateToPush));
-        setSyncMeta((prev) => ({
-          ...prev,
-          code,
-          lastSyncedAt: updatedAt,
-        }));
-        setSyncStatus('synced');
-      } catch (err) {
-        setSyncStatus('error');
-        setSyncError(err?.message || 'Could not reach sync service — progress is still saved locally.');
-      }
-    },
-    [cloudConfigured],
-  );
-
-  // Pull & merge helper
-  const performPullAndMerge = useCallback(
-    async (code, { pushAfterMerge = true, preferRemotePrefs = false } = {}) => {
-      if (!cloudConfigured || !code) return { found: false };
-      setSyncStatus('syncing');
-      setSyncError(null);
-      try {
-        const remote = await pullCloudState(code);
-        if (!remote) {
-          setSyncStatus('idle');
-          return { found: false };
-        }
-
-        const merged = mergeAppStates(latestStateRef.current, remote.state, {
-          preferRemotePrefs,
-        });
-        skipNextPushRef.current = true;
-        setState(merged);
-        latestStateRef.current = merged;
-
-        let finalUpdatedAt = remote.updatedAt;
-        if (pushAfterMerge) {
-          const pushed = await pushCloudState(code, extractSyncPayload(merged));
-          finalUpdatedAt = pushed.updatedAt;
-        }
-
-        setSyncMeta({
-          code,
-          lastSyncedAt: finalUpdatedAt,
-        });
-        setSyncStatus('synced');
-        return { found: true, updatedAt: finalUpdatedAt };
-      } catch (err) {
-        setSyncStatus('error');
-        setSyncError(err?.message || 'Could not reach sync service — progress is still saved locally.');
-        throw err;
-      }
-    },
-    [cloudConfigured],
-  );
-
-  // Debounced auto-push whenever local state changes while sync is active
-  useEffect(() => {
-    if (!cloudConfigured || !syncMeta.code) return;
-    if (skipNextPushRef.current) {
-      skipNextPushRef.current = false;
-      return;
-    }
-
-    if (pushTimerRef.current) {
-      window.clearTimeout(pushTimerRef.current);
-    }
-
-    pushTimerRef.current = window.setTimeout(() => {
-      performPush(syncMeta.code, latestStateRef.current);
-    }, 1500);
-
-    return () => {
-      if (pushTimerRef.current) {
-        window.clearTimeout(pushTimerRef.current);
-      }
-    };
-  }, [state, cloudConfigured, syncMeta.code, performPush]);
-
-  // Pull latest cloud changes on startup and when returning to the tab
-  useEffect(() => {
-    if (!cloudConfigured || !syncMeta.code) return;
-
-    performPullAndMerge(syncMeta.code, { pushAfterMerge: false }).catch(() => {});
-
-    const onVisibility = () => {
-      if (document.visibilityState === 'visible') {
-        performPullAndMerge(syncMeta.code, { pushAfterMerge: false }).catch(() => {});
-      }
-    };
-    document.addEventListener('visibilitychange', onVisibility);
-    return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, [cloudConfigured, syncMeta.code, performPullAndMerge]);
-
-  // ---------- Public sync actions ----------
-
-  const enableCloudSync = useCallback(async () => {
-    const newCode = generateSyncCode();
-    setSyncStatus('syncing');
-    setSyncError(null);
-    try {
-      const { updatedAt } = await pushCloudState(newCode, extractSyncPayload(latestStateRef.current));
-      setSyncMeta({ code: newCode, lastSyncedAt: updatedAt });
-      setSyncStatus('synced');
-      return newCode;
-    } catch (err) {
-      setSyncStatus('error');
-      setSyncError(err?.message || 'Could not create sync code.');
-      throw err;
-    }
-  }, []);
-
-  const linkCloudSync = useCallback(
-    async (rawCode) => {
-      const formatted = formatSyncCode(rawCode);
-      if (!isValidSyncCode(formatted)) {
-        const msg = 'Please enter a full 16-character sync code (e.g. ABCD-EFGH-JKLM-NPQR).';
-        setSyncError(msg);
-        throw new Error(msg);
-      }
-      const res = await performPullAndMerge(formatted, {
-        pushAfterMerge: true,
-        preferRemotePrefs: !latestStateRef.current.onboardingComplete,
-      });
-      if (!res.found) {
-        const msg = 'No saved progress found for that sync code. Double-check for typos and try again.';
-        setSyncStatus('error');
-        setSyncError(msg);
-        throw new Error(msg);
-      }
-      return formatted;
-    },
-    [performPullAndMerge],
-  );
-
-  const syncNow = useCallback(async () => {
-    if (!syncMeta.code) return;
-    await performPullAndMerge(syncMeta.code, { pushAfterMerge: true });
-  }, [syncMeta.code, performPullAndMerge]);
-
-  const unlinkCloudSync = useCallback(() => {
-    if (pushTimerRef.current) window.clearTimeout(pushTimerRef.current);
-    setSyncMeta({ code: null, lastSyncedAt: null });
-    setSyncStatus('idle');
-    setSyncError(null);
-  }, []);
-
-  const deleteCloudSyncData = useCallback(async () => {
-    if (!syncMeta.code) return;
-    setSyncStatus('syncing');
-    setSyncError(null);
-    try {
-      await deleteCloudState(syncMeta.code);
-      unlinkCloudSync();
-    } catch (err) {
-      setSyncStatus('error');
-      setSyncError(err?.message || 'Could not delete cloud copy right now.');
-      throw err;
-    }
-  }, [syncMeta.code, unlinkCloudSync]);
-
-  // Zero-config local JSON backup fallback
-  const exportBackupJson = useCallback(() => {
-    return JSON.stringify(
-      {
-        app: 'CyberSmart',
-        exportedAt: new Date().toISOString(),
-        ...extractSyncPayload(latestStateRef.current),
-      },
-      null,
-      2,
-    );
-  }, []);
-
-  const importBackupJson = useCallback((jsonText) => {
-    const parsed = JSON.parse(jsonText);
-    if (!parsed || typeof parsed !== 'object' || !parsed.progress) {
-      throw new Error('That file does not look like a valid CyberSmart backup.');
-    }
-    const merged = mergeAppStates(latestStateRef.current, parsed, {
-      preferRemotePrefs: !latestStateRef.current.onboardingComplete,
-    });
-    setState(merged);
-  }, []);
 
   // ---------- Standard app state actions ----------
 
@@ -516,20 +272,6 @@ export function useAppState() {
     state,
     currentMode,
     modeProgress,
-    sync: {
-      configured: cloudConfigured,
-      code: syncMeta.code,
-      lastSyncedAt: syncMeta.lastSyncedAt,
-      status: syncStatus,
-      error: syncError,
-      enable: enableCloudSync,
-      link: linkCloudSync,
-      syncNow,
-      unlink: unlinkCloudSync,
-      deleteCloud: deleteCloudSyncData,
-      exportBackupJson,
-      importBackupJson,
-    },
     completeOnboarding,
     setMode,
     updatePreferences,
