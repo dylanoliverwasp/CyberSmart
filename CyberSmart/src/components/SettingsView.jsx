@@ -6,6 +6,7 @@ import {
   Wind,
   Type,
   Contrast,
+  Moon,
   ShieldCheck,
   RotateCcw,
   Trash2,
@@ -160,6 +161,14 @@ export function SettingsView({
           Experience & Accessibility
         </h2>
         <div className="space-y-2.5">
+          <ToggleRow
+            icon={Moon}
+            title="Dark mode"
+            description="Use darker colours that are easier on the eyes at night."
+            checked={Boolean(preferences.darkMode)}
+            onToggle={() => onUpdatePreferences({ darkMode: !preferences.darkMode })}
+            isKids={isKids}
+          />
           <ToggleRow
             icon={preferences.soundEffects ? Volume2 : VolumeX}
             title="Sound effects"
