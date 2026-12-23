@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import { MODE_INFO } from '../data/curriculum.js';
 import { ConfirmDialog } from './ui/ConfirmDialog.jsx';
-import { SyncPanel } from './SyncPanel.jsx';
 
 function ToggleRow({ icon: Icon, title, description, checked, onToggle, isKids }) {
   return (
@@ -61,7 +60,6 @@ function ToggleRow({ icon: Icon, title, description, checked, onToggle, isKids }
 export function SettingsView({
   mode = 'adults',
   preferences,
-  sync,
   onSetMode,
   onUpdatePreferences,
   onReplayOnboarding,
@@ -203,9 +201,6 @@ export function SettingsView({
         </div>
       </section>
 
-      {/* Cross-Device Sync */}
-      {sync && <SyncPanel sync={sync} mode={mode} />}
-
       {/* Privacy & MVP Note */}
       <section
         className={`p-5 sm:p-6 border ${
@@ -219,10 +214,7 @@ export function SettingsView({
           <div className="space-y-1">
             <h2 className="font-bold text-slate-900">Your privacy comes first</h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              CyberSmart has no accounts, no sign-in forms and no personal data collection. Progress
-              always saves locally in your browser. If you turn on Cross-Device Sync, only a
-              one-way SHA-256 hash of your random sync code is stored alongside your learning
-              progress.
+              CyberSmart has no accounts, no sign-in forms and no personal data collection.
             </p>
           </div>
         </div>
