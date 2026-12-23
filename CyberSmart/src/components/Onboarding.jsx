@@ -15,7 +15,6 @@ import { BrandMark } from './BrandMark.jsx';
 import { Mascot } from './Mascot.jsx';
 import { WelcomeIllustration, KidsModeArt, AdultsModeArt } from './Illustrations.jsx';
 import { MODE_INFO } from '../data/curriculum.js';
-import { formatSyncCode } from '../utils/sync.js';
 
 export function OnboardingProgress({ step, total = 4, onBack }) {
   const pct = Math.round((step / total) * 100);
@@ -158,31 +157,13 @@ export function ModeCard({ info, selected, onSelect }) {
   );
 }
 
-export function Onboarding({ initialMode = null, initialPrefs, sync = null, onComplete, onSynced }) {
+export function Onboarding({ initialMode = null, initialPrefs, sync = null, onComplete }) {
   const [step, setStep] = useState(1);
   const [selectedMode, setSelectedMode] = useState(initialMode);
   const [soundEffects, setSoundEffects] = useState(Boolean(initialPrefs?.soundEffects));
   const [reducedMotion, setReducedMotion] = useState(Boolean(initialPrefs?.reducedMotion));
-  const [showRestore, setShowRestore] = useState(false);
-  const [restoreCode, setRestoreCode] = useState('');
-  const [restoreBusy, setRestoreBusy] = useState(false);
-  const [restoreError, setRestoreError] = useState(null);
 
-  const handleRestore = async (e) => {
-    e.preventDefault();
-    if (!sync) return;
-    setRestoreBusy(true);
-    setRestoreError(null);
-    try {
-      await sync.link(restoreCode);
-      if (onSynced) onSynced();
-    } catch (err) {
-      setRestoreError(err?.message || 'Could not find progress for that sync code.');
-    } finally {
-      setRestoreBusy(false);
-    }
-  };
-
+  
   const goBack = () => {
     setStep((prev) => Math.max(1, prev - 1));
   };
