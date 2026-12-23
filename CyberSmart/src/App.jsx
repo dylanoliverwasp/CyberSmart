@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { ALL_LESSONS, getLessonById } from './data/lessons/index.js';
 import { getLessonsForMode, getLessonStatus, getNextLessonAfter } from './data/curriculum.js';
 import { useAppState } from './state/useAppState.js';
@@ -25,6 +25,11 @@ export default function App() {
     completeLesson,
     resetProgress,
   } = useAppState();
+
+  // Apply dark mode to the whole page, including onboarding
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', Boolean(state.preferences.darkMode));
+  }, [state.preferences.darkMode]);
 
   const [activeView, setActiveView] = useState('dashboard'); // dashboard | path | badges | progress | settings | overview | player
   const [selectedLessonId, setSelectedLessonId] = useState(null);
